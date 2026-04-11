@@ -7,519 +7,152 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root[data-theme="dark"] {
-  --bg: #0a0a0a;
-  --bg2: #111111;
-  --bg3: #181818;
-  --bg4: #1f1f1f;
-  --gold: #c9a84c;
-  --gold2: #e8c97a;
-  --gold3: #f5e0a0;
-  --gold-dim: rgba(201,168,76,0.15);
-  --gold-border: rgba(201,168,76,0.3);
-  --text: #f0ead6;
-  --text2: #b8a98a;
-  --text3: #7a6e5a;
-  --white: #fff;
-  --card: #141414;
-  --card-border: rgba(201,168,76,0.18);
-  --shadow: 0 8px 40px rgba(0,0,0,0.6);
-  --nav-bg: rgba(10,10,10,0.92);
-  --modal-bg: rgba(0,0,0,0.85);
-}
-:root[data-theme="light"] {
-  --bg: #faf8f3;
-  --bg2: #f5f1e8;
-  --bg3: #ede8da;
-  --bg4: #e5dfc9;
-  --gold: #9a6e1a;
-  --gold2: #b8860b;
-  --gold3: #7a5510;
-  --gold-dim: rgba(154,110,26,0.1);
-  --gold-border: rgba(154,110,26,0.25);
-  --text: #1a1509;
-  --text2: #5a4a2a;
-  --text3: #8a7555;
-  --white: #1a1509;
-  --card: #fff;
-  --card-border: rgba(154,110,26,0.2);
-  --shadow: 0 8px 40px rgba(0,0,0,0.1);
-  --nav-bg: rgba(250,248,243,0.95);
-  --modal-bg: rgba(0,0,0,0.7);
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: 'Outfit', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  transition: background 0.4s, color 0.4s;
-  overflow-x: hidden;
-}
-
-/* ── NAV ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-  background: var(--nav-bg);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--gold-border);
-  padding: 0 2rem;
-  height: 64px;
-  display: flex; align-items: center; justify-content: space-between;
-  transition: background 0.4s;
-}
-.nav-logo {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.5rem; font-weight: 700;
-  color: var(--gold);
-  letter-spacing: 0.04em;
-  text-decoration: none;
-}
-.nav-links {
-  display: flex; gap: 2rem; list-style: none; align-items: center;
-}
-.nav-links a {
-  color: var(--text2); text-decoration: none;
-  font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: color 0.2s;
-}
-.nav-links a:hover { color: var(--gold); }
-
-.theme-btn {
-  background: var(--gold-dim);
-  border: 1px solid var(--gold-border);
-  color: var(--gold);
-  cursor: pointer;
-  padding: 0.4rem 1rem;
-  border-radius: 2rem;
-  font-family: 'DM Mono', monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.05em;
-  transition: all 0.2s;
-  display: flex; align-items: center; gap: 0.4rem;
-}
-.theme-btn:hover { background: var(--gold); color: var(--bg); }
-
-.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
-.hamburger span { width: 24px; height: 2px; background: var(--gold); transition: 0.3s; }
-
-/* ── HERO ── */
-#hero {
-  min-height: 100vh;
-  display: flex; flex-direction: column; justify-content: center; align-items: center;
-  text-align: center;
-  padding: 8rem 2rem 4rem;
-  position: relative;
-  overflow: hidden;
-}
-.hero-grain {
-  position: absolute; inset: 0; z-index: 0; opacity: 0.04;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  background-size: 200px;
-}
-.hero-glow {
-  position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
-  width: 600px; height: 600px;
-  background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
-  z-index: 0;
-}
-.hero-content { position: relative; z-index: 1; max-width: 860px; }
-
-.avatar {
-  width: 100px; height: 100px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--gold), var(--gold2));
-  display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 2rem;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2.2rem; font-weight: 700;
-  color: var(--bg);
-  border: 3px solid var(--gold-border);
-  box-shadow: 0 0 40px rgba(201,168,76,0.25);
-  animation: pulse-glow 3s ease-in-out infinite;
-}
-@keyframes pulse-glow {
-  0%,100% { box-shadow: 0 0 40px rgba(201,168,76,0.25); }
-  50% { box-shadow: 0 0 70px rgba(201,168,76,0.45); }
-}
-
-.hero-tag {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.72rem; color: var(--gold);
-  letter-spacing: 0.2em; text-transform: uppercase;
-  margin-bottom: 1rem;
-  opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
-}
-
-h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2.8rem, 7vw, 5.5rem);
-  font-weight: 700; line-height: 1.05;
-  color: var(--text);
-  letter-spacing: -0.01em;
-  margin-bottom: 1.2rem;
-  opacity: 0; animation: fadeUp 0.8s 0.35s forwards;
-}
-h1 em { color: var(--gold); font-style: normal; }
-
-.hero-sub {
-  font-size: clamp(0.9rem, 2vw, 1.1rem);
-  color: var(--text2); line-height: 1.7;
-  max-width: 640px; margin: 0 auto 2.5rem;
-  opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
-}
-
-.hero-btns {
-  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
-  opacity: 0; animation: fadeUp 0.8s 0.65s forwards;
-}
-.btn-gold {
-  background: linear-gradient(135deg, var(--gold), var(--gold2));
-  color: var(--bg); border: none;
-  padding: 0.8rem 2rem; border-radius: 4px;
-  font-family: 'Outfit', sans-serif; font-size: 0.85rem; font-weight: 600;
-  letter-spacing: 0.05em; text-transform: uppercase;
-  text-decoration: none; cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 4px 20px rgba(201,168,76,0.3);
-}
-.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.45); }
-.btn-outline {
-  background: transparent;
-  color: var(--gold); border: 1px solid var(--gold-border);
-  padding: 0.8rem 2rem; border-radius: 4px;
-  font-family: 'Outfit', sans-serif; font-size: 0.85rem; font-weight: 500;
-  letter-spacing: 0.05em; text-transform: uppercase;
-  text-decoration: none; cursor: pointer;
-  transition: all 0.2s;
-}
-.btn-outline:hover { background: var(--gold-dim); border-color: var(--gold); }
-
-.hero-scroll {
-  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
-  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
-  opacity: 0; animation: fadeIn 1s 1.2s forwards;
-}
-.hero-scroll span { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--text3); letter-spacing: 0.15em; text-transform: uppercase; }
-.scroll-line { width: 1px; height: 40px; background: linear-gradient(var(--gold), transparent); animation: scrollPulse 2s ease-in-out infinite; }
-@keyframes scrollPulse { 0%,100%{opacity:0.4;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.2)} }
-
-@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
-@keyframes fadeIn { from{opacity:0} to{opacity:1} }
-
-/* ── SECTION BASE ── */
-section { padding: 6rem 2rem; }
-.section-inner { max-width: 1100px; margin: 0 auto; }
-.section-label {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.68rem; color: var(--gold);
-  letter-spacing: 0.25em; text-transform: uppercase;
-  margin-bottom: 0.8rem;
-  display: flex; align-items: center; gap: 0.8rem;
-}
-.section-label::after { content:''; flex:1; height:1px; background:var(--gold-border); }
-h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 700; color: var(--text);
-  margin-bottom: 1rem; line-height: 1.15;
-}
-h2 em { color: var(--gold); font-style: normal; }
-
-/* ── ABOUT ── */
-#about { background: var(--bg2); }
-.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 3rem; }
-.about-text p { color: var(--text2); line-height: 1.8; margin-bottom: 1rem; font-size: 1.02rem; }
-.about-quote {
-  border-left: 3px solid var(--gold);
-  padding: 1rem 1.5rem;
-  background: var(--gold-dim);
-  border-radius: 0 6px 6px 0;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.2rem; color: var(--gold2);
-  font-style: italic; margin-top: 1.5rem;
-}
-.about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-.stat-card {
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: 8px; padding: 1.5rem;
-  text-align: center;
-  transition: transform 0.2s, border-color 0.2s;
-}
-.stat-card:hover { transform: translateY(-3px); border-color: var(--gold); }
-.stat-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2.5rem; font-weight: 700; color: var(--gold);
-  line-height: 1;
-}
-.stat-label { font-size: 0.78rem; color: var(--text3); letter-spacing: 0.06em; margin-top: 0.4rem; text-transform: uppercase; }
-
-/* ── AWARDS ── */
-#awards { background: var(--bg); }
-.awards-grid { display: grid; gap: 1.5rem; margin-top: 3rem; }
-.award-card {
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: 10px; padding: 2rem;
-  display: flex; gap: 1.5rem; align-items: flex-start;
-  position: relative; overflow: hidden;
-  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-}
-.award-card::before {
-  content: '';
-  position: absolute; top: 0; left: 0; right: 0; height: 2px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  opacity: 0; transition: opacity 0.3s;
-}
-.award-card:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: var(--shadow); }
-.award-card:hover::before { opacity: 1; }
-.award-medal { font-size: 2.5rem; flex-shrink: 0; line-height: 1; }
-.award-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700; color: var(--text); margin-bottom: 0.3rem; }
-.award-body .award-sub { color: var(--gold); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; margin-bottom: 0.6rem; }
-.award-body p { color: var(--text2); font-size: 0.9rem; line-height: 1.6; }
-.award-badge {
-  margin-left: auto; flex-shrink: 0;
-  background: var(--gold-dim); border: 1px solid var(--gold-border);
-  color: var(--gold); border-radius: 4px;
-  padding: 0.3rem 0.8rem; font-size: 0.72rem;
-  font-family: 'DM Mono', monospace; letter-spacing: 0.06em;
-  white-space: nowrap; align-self: flex-start;
-}
-
-/* ── PROJECTS ── */
-#projects { background: var(--bg2); }
-.projects-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 1.5rem; margin-top: 3rem;
-}
-.project-card {
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: 12px; overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
-  display: flex; flex-direction: column;
-}
-.project-card:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
-.project-thumb {
-  width: 100%; height: 200px; object-fit: cover;
-  background: var(--bg3);
-  display: flex; align-items: center; justify-content: center;
-  overflow: hidden; position: relative;
-}
-.project-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.project-thumb-placeholder {
-  width: 100%; height: 200px;
-  background: linear-gradient(135deg, var(--bg3), var(--bg4));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 3rem;
-}
-.project-badge {
-  position: absolute; top: 0.8rem; left: 0.8rem;
-  background: linear-gradient(135deg, var(--gold), var(--gold2));
-  color: var(--bg); padding: 0.25rem 0.7rem;
-  border-radius: 3px; font-size: 0.65rem;
-  font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-}
-.project-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
-.project-body h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.25rem; font-weight: 700;
-  color: var(--text); margin-bottom: 0.5rem;
-}
-.project-body p { color: var(--text2); font-size: 0.88rem; line-height: 1.6; flex: 1; margin-bottom: 1rem; }
-.project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; }
-.tag {
-  background: var(--bg3); border: 1px solid var(--card-border);
-  color: var(--text3); padding: 0.2rem 0.6rem;
-  border-radius: 3px; font-family: 'DM Mono', monospace;
-  font-size: 0.65rem; letter-spacing: 0.05em;
-}
-.project-arrow {
-  display: flex; align-items: center; justify-content: flex-end;
-  margin-top: 1rem; color: var(--gold);
-  font-family: 'DM Mono', monospace; font-size: 0.75rem;
-  letter-spacing: 0.08em; gap: 0.4rem;
-  opacity: 0; transform: translateX(-6px);
-  transition: opacity 0.2s, transform 0.2s;
-}
-.project-card:hover .project-arrow { opacity: 1; transform: translateX(0); }
-
-/* ── SKILLS ── */
-#skills { background: var(--bg); }
-.skills-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
-.skill-group {
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: 10px; padding: 1.5rem;
-  transition: border-color 0.2s;
-}
-.skill-group:hover { border-color: var(--gold); }
-.skill-group-title {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.7rem; color: var(--gold);
-  letter-spacing: 0.15em; text-transform: uppercase;
-  margin-bottom: 1rem; padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--gold-border);
-  display: flex; align-items: center; gap: 0.5rem;
-}
-.skill-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.pill {
-  background: var(--bg2); border: 1px solid var(--card-border);
-  color: var(--text2); padding: 0.35rem 0.8rem;
-  border-radius: 20px; font-size: 0.8rem;
-  transition: all 0.2s;
-}
-.pill:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
-
-/* ── EDUCATION ── */
-#education { background: var(--bg2); }
-.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
-.edu-card {
-  background: var(--card); border: 1px solid var(--card-border);
-  border-radius: 10px; padding: 1.8rem;
-  transition: border-color 0.2s, transform 0.2s;
-}
-.edu-card:hover { border-color: var(--gold); transform: translateY(-3px); }
-.edu-icon { font-size: 2rem; margin-bottom: 0.8rem; }
-.edu-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: var(--text); margin-bottom: 0.3rem; }
-.edu-card .edu-degree { color: var(--gold); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.6rem; }
-.edu-card p { color: var(--text2); font-size: 0.85rem; line-height: 1.6; }
-
-.certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 2rem; }
-.cert-card {
-  background: var(--card); border: 1px solid var(--card-border);
-  border-radius: 8px; padding: 1.2rem;
-  transition: border-color 0.2s;
-}
-.cert-card:hover { border-color: var(--gold); }
-.cert-card .cert-org { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
-.cert-card h4 { color: var(--text); font-size: 0.88rem; font-weight: 500; line-height: 1.4; }
-
-/* ── COMMUNITY ── */
-#community { background: var(--bg); }
-.community-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
-.community-card {
-  background: var(--card); border: 1px solid var(--card-border);
-  border-radius: 10px; padding: 1.5rem;
-  display: flex; gap: 1rem; align-items: flex-start;
-  transition: border-color 0.2s, transform 0.2s;
-}
-.community-card:hover { border-color: var(--gold); transform: translateY(-3px); }
-.comm-icon { font-size: 1.8rem; flex-shrink: 0; }
-.comm-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 0.4rem; }
-.comm-body p { color: var(--text2); font-size: 0.84rem; line-height: 1.6; }
-
-/* ── PUBLICATION ── */
-#publication { background: var(--bg2); }
-.pub-card {
-  background: var(--card); border: 1px solid var(--gold-border);
-  border-radius: 12px; padding: 2.5rem;
-  max-width: 680px; margin-top: 3rem;
-  position: relative; overflow: hidden;
-}
-.pub-card::before {
-  content: '"';
-  position: absolute; top: -0.5rem; left: 1.5rem;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 8rem; color: var(--gold-border);
-  line-height: 1; z-index: 0;
-}
-.pub-card > * { position: relative; z-index: 1; }
-.pub-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
-.pub-card .pub-meta { color: var(--gold); font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
-.pub-card p { color: var(--text2); line-height: 1.7; }
-
-/* ── CONTACT ── */
-#contact { background: var(--bg); text-align: center; }
-.contact-inner { max-width: 620px; margin: 0 auto; }
-.contact-inner p { color: var(--text2); margin: 1.5rem 0 2.5rem; line-height: 1.7; }
-.contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-
-/* ── FOOTER ── */
-footer {
-  background: var(--bg); border-top: 1px solid var(--gold-border);
-  text-align: center; padding: 2rem;
-  color: var(--text3); font-family: 'DM Mono', monospace; font-size: 0.72rem;
-  letter-spacing: 0.08em;
-}
-footer span { color: var(--gold); }
-
-/* ── MODAL ── */
-.modal-overlay {
-  position: fixed; inset: 0; z-index: 2000;
-  background: var(--modal-bg);
-  backdrop-filter: blur(8px);
-  display: flex; align-items: flex-start; justify-content: center;
-  padding: 2rem 1rem; overflow-y: auto;
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.3s;
-}
-.modal-overlay.open { opacity: 1; pointer-events: all; }
-.modal {
-  background: var(--bg2); border: 1px solid var(--gold-border);
-  border-radius: 14px; max-width: 860px; width: 100%;
-  padding: 2.5rem; position: relative;
-  transform: translateY(30px); transition: transform 0.3s;
-  margin: auto;
-}
-.modal-overlay.open .modal { transform: translateY(0); }
-.modal-close {
-  position: absolute; top: 1.2rem; right: 1.2rem;
-  background: var(--bg3); border: 1px solid var(--gold-border);
-  color: var(--text2); cursor: pointer;
-  width: 36px; height: 36px; border-radius: 50%;
-  font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
-  transition: all 0.2s;
-}
-.modal-close:hover { background: var(--gold); color: var(--bg); }
-.modal h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--text); margin-bottom: 0.4rem; }
-.modal-award-badge { color: var(--gold); font-size: 0.8rem; font-family: 'DM Mono', monospace; letter-spacing: 0.1em; margin-bottom: 1.2rem; display: block; }
-.modal p { color: var(--text2); line-height: 1.8; margin-bottom: 1rem; font-size: 0.95rem; }
-.modal h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--text); margin: 1.5rem 0 0.6rem; }
-.modal ul { color: var(--text2); padding-left: 1.2rem; line-height: 1.9; font-size: 0.9rem; }
-.modal ul li { margin-bottom: 0.2rem; }
-.modal-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
-.modal-gallery img { width: 100%; border-radius: 6px; border: 1px solid var(--card-border); object-fit: cover; }
-.modal-gallery img.wide { grid-column: 1/-1; }
-.modal-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
-.modal-link {
-  background: var(--gold-dim); border: 1px solid var(--gold-border);
-  color: var(--gold); padding: 0.5rem 1rem;
-  border-radius: 4px; text-decoration: none;
-  font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.06em;
-  transition: all 0.2s; display: flex; align-items: center; gap: 0.4rem;
-}
-.modal-link:hover { background: var(--gold); color: var(--bg); }
-.modal-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
-.modal-stack .tag { font-size: 0.72rem; }
-.modal iframe { width: 100%; height: 360px; border-radius: 8px; border: 1px solid var(--card-border); margin: 0.8rem 0; }
-
-/* ── DIVIDER ── */
-.gold-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 1rem 0; }
-
-/* ── RESPONSIVE ── */
-@media (max-width: 768px) {
-  .nav-links { display: none; position: fixed; top: 64px; left: 0; right: 0; background: var(--bg2); flex-direction: column; padding: 2rem; gap: 1.5rem; border-bottom: 1px solid var(--gold-border); }
-  .nav-links.open { display: flex; }
-  .hamburger { display: flex; }
-  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-  .edu-grid { grid-template-columns: 1fr; }
-  .projects-grid { grid-template-columns: 1fr; }
-  h1 { font-size: 2.4rem; }
-  .award-badge { display: none; }
-  section { padding: 4rem 1.5rem; }
-  .modal { padding: 1.5rem; }
-}
+:root[data-theme="dark"]{--bg:#0a0a0a;--bg2:#111111;--bg3:#181818;--bg4:#1f1f1f;--gold:#c9a84c;--gold2:#e8c97a;--gold3:#f5e0a0;--gold-dim:rgba(201,168,76,.13);--gold-border:rgba(201,168,76,.28);--text:#f0ead6;--text2:#b8a98a;--text3:#6a6050;--card:#131313;--card-border:rgba(201,168,76,.16);--shadow:0 8px 40px rgba(0,0,0,.65);--nav-bg:rgba(10,10,10,.93);--modal-bg:rgba(0,0,0,.88)}
+:root[data-theme="light"]{--bg:#faf8f3;--bg2:#f5f1e8;--bg3:#ede8da;--bg4:#e5dfc9;--gold:#9a6e1a;--gold2:#b8860b;--gold3:#7a5510;--gold-dim:rgba(154,110,26,.09);--gold-border:rgba(154,110,26,.22);--text:#1a1509;--text2:#5a4a2a;--text3:#8a7555;--card:#fff;--card-border:rgba(154,110,26,.18);--shadow:0 8px 40px rgba(0,0,0,.09);--nav-bg:rgba(250,248,243,.96);--modal-bg:rgba(0,0,0,.72)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);transition:background .4s,color .4s;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--nav-bg);backdrop-filter:blur(18px);border-bottom:1px solid var(--gold-border);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;transition:background .4s}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--gold);letter-spacing:.04em;text-decoration:none}
+.nav-links{display:flex;gap:1.8rem;list-style:none;align-items:center}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.theme-btn{background:var(--gold-dim);border:1px solid var(--gold-border);color:var(--gold);cursor:pointer;padding:.38rem 1rem;border-radius:2rem;font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.05em;transition:all .2s}
+.theme-btn:hover{background:var(--gold);color:var(--bg)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{width:24px;height:2px;background:var(--gold);transition:.3s}
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8rem 2rem 5rem;position:relative;overflow:hidden}
+.hero-grain{position:absolute;inset:0;z-index:0;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px}
+.hero-glow{position:absolute;top:15%;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(201,168,76,.07) 0%,transparent 70%);z-index:0;pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:900px}
+.hero-star{font-size:3rem;margin-bottom:1.2rem;display:block;color:var(--gold);animation:starPulse 3s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(201,168,76,.5))}
+@keyframes starPulse{0%,100%{filter:drop-shadow(0 0 14px rgba(201,168,76,.4))}50%{filter:drop-shadow(0 0 34px rgba(201,168,76,.85))}}
+.hero-tag{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--gold);letter-spacing:.22em;text-transform:uppercase;margin-bottom:1rem;opacity:0;animation:fadeUp .8s .2s forwards}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:700;line-height:1.05;color:var(--text);letter-spacing:-.01em;margin-bottom:1.2rem;opacity:0;animation:fadeUp .8s .35s forwards}
+h1 em{color:var(--gold);font-style:normal}
+.hero-sub{font-size:clamp(.9rem,2vw,1.05rem);color:var(--text2);line-height:1.75;max-width:680px;margin:0 auto 1.6rem;opacity:0;animation:fadeUp .8s .5s forwards}
+.hero-highlights{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin-bottom:2.2rem;opacity:0;animation:fadeUp .8s .62s forwards}
+.hl-pill{background:var(--gold-dim);border:1px solid var(--gold-border);color:var(--gold2);padding:.28rem .85rem;border-radius:2rem;font-size:.72rem;font-family:'DM Mono',monospace;letter-spacing:.05em;white-space:nowrap;transition:all .2s;cursor:default}
+.hl-pill:hover{background:var(--gold);color:var(--bg)}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .75s forwards}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--bg);border:none;padding:.8rem 2rem;border-radius:4px;font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 20px rgba(201,168,76,.3)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,168,76,.45)}
+.btn-outline{background:transparent;color:var(--gold);border:1px solid var(--gold-border);padding:.8rem 2rem;border-radius:4px;font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .2s}
+.btn-outline:hover{background:var(--gold-dim);border-color:var(--gold)}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:0;animation:fadeIn 1s 1.3s forwards}
+.hero-scroll span{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--text3);letter-spacing:.15em;text-transform:uppercase}
+.scroll-line{width:1px;height:40px;background:linear-gradient(var(--gold),transparent);animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+section{padding:6rem 2rem}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-label{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--gold);letter-spacing:.25em;text-transform:uppercase;margin-bottom:.8rem;display:flex;align-items:center;gap:.8rem}
+.section-label::after{content:'';flex:1;height:1px;background:var(--gold-border)}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--text);margin-bottom:1rem;line-height:1.15}
+h2 em{color:var(--gold);font-style:normal}
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:3rem}
+.about-text p{color:var(--text2);line-height:1.82;margin-bottom:1rem;font-size:1rem}
+.about-quote{border-left:3px solid var(--gold);padding:1rem 1.5rem;background:var(--gold-dim);border-radius:0 6px 6px 0;font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--gold2);font-style:italic;margin-top:1.5rem}
+.vd-cards{display:flex;flex-direction:column;gap:.9rem}
+.vd-card{background:var(--card);border:1px solid var(--card-border);border-radius:10px;padding:1.1rem 1.4rem;display:flex;align-items:center;gap:1rem;transition:border-color .2s,transform .2s}
+.vd-card:hover{border-color:var(--gold);transform:translateX(4px)}
+.vd-icon{font-size:1.8rem;flex-shrink:0;line-height:1}
+.vd-title{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.15rem}
+.vd-sub{font-size:.75rem;color:var(--gold);font-family:'DM Mono',monospace;letter-spacing:.04em}
+#awards{background:var(--bg)}
+.awards-grid{display:grid;gap:1.3rem;margin-top:3rem}
+.award-card{background:var(--card);border:1px solid var(--card-border);border-radius:10px;padding:1.7rem 2rem;display:flex;gap:1.5rem;align-items:flex-start;position:relative;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.award-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .3s}
+.award-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:var(--shadow)}
+.award-card:hover::before{opacity:1}
+.award-medal{font-size:2.3rem;flex-shrink:0;line-height:1}
+.award-body h3{font-family:'Cormorant Garamond',serif;font-size:1.28rem;font-weight:700;color:var(--text);margin-bottom:.22rem}
+.award-body .award-sub{color:var(--gold);font-size:.78rem;font-weight:600;letter-spacing:.06em;margin-bottom:.5rem}
+.award-body p{color:var(--text2);font-size:.87rem;line-height:1.63}
+.award-badge{margin-left:auto;flex-shrink:0;background:var(--gold-dim);border:1px solid var(--gold-border);color:var(--gold);border-radius:4px;padding:.25rem .75rem;font-size:.68rem;font-family:'DM Mono',monospace;letter-spacing:.06em;white-space:nowrap;align-self:flex-start}
+#projects{background:var(--bg2)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1.5rem;margin-top:3rem}
+.project-card{background:var(--card);border:1px solid var(--card-border);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column}
+.project-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.project-thumb{width:100%;height:200px;position:relative;overflow:hidden;flex-shrink:0;background:var(--bg3)}
+.project-thumb svg{width:100%;height:100%}
+.project-badge{position:absolute;top:.8rem;left:.8rem;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0a0a;padding:.22rem .7rem;border-radius:3px;font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;z-index:2}
+.project-body{padding:1.35rem;flex:1;display:flex;flex-direction:column}
+.project-body h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:.4rem}
+.project-body p{color:var(--text2);font-size:.86rem;line-height:1.65;flex:1;margin-bottom:.9rem}
+.project-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto}
+.tag{background:var(--bg3);border:1px solid var(--card-border);color:var(--text3);padding:.16rem .55rem;border-radius:3px;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.04em}
+.project-arrow{display:flex;align-items:center;justify-content:flex-end;margin-top:.85rem;color:var(--gold);font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.07em;gap:.4rem;opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s}
+.project-card:hover .project-arrow{opacity:1;transform:translateX(0)}
+#skills{background:var(--bg)}
+.skills-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.3rem;margin-top:3rem}
+.skill-group{background:var(--card);border:1px solid var(--card-border);border-radius:10px;padding:1.4rem;transition:border-color .2s}
+.skill-group:hover{border-color:var(--gold)}
+.skill-group-title{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--gold);letter-spacing:.13em;text-transform:uppercase;margin-bottom:.85rem;padding-bottom:.65rem;border-bottom:1px solid var(--gold-border)}
+.skill-pills{display:flex;flex-wrap:wrap;gap:.45rem}
+.pill{background:var(--bg2);border:1px solid var(--card-border);color:var(--text2);padding:.3rem .75rem;border-radius:20px;font-size:.77rem;transition:all .2s}
+.pill:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+#education{background:var(--bg2)}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.7rem;margin-top:3rem}
+.edu-card{background:var(--card);border:1px solid var(--card-border);border-radius:10px;padding:1.7rem;transition:border-color .2s,transform .2s}
+.edu-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.edu-icon{font-size:1.85rem;margin-bottom:.65rem}
+.edu-card h3{font-family:'Cormorant Garamond',serif;font-size:1.16rem;font-weight:700;color:var(--text);margin-bottom:.22rem}
+.edu-degree{color:var(--gold);font-size:.8rem;font-weight:600;margin-bottom:.5rem}
+.edu-card p{color:var(--text2);font-size:.83rem;line-height:1.62}
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.9rem;margin-top:1.7rem}
+.cert-card{background:var(--card);border:1px solid var(--card-border);border-radius:8px;padding:1.05rem;transition:border-color .2s}
+.cert-card:hover{border-color:var(--gold)}
+.cert-org{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.32rem}
+.cert-card h4{color:var(--text);font-size:.83rem;font-weight:500;line-height:1.42}
+#community{background:var(--bg)}
+.community-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:1.3rem;margin-top:3rem}
+.community-card{background:var(--card);border:1px solid var(--card-border);border-radius:10px;padding:1.4rem;display:flex;gap:.9rem;align-items:flex-start;transition:border-color .2s,transform .2s}
+.community-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.comm-icon{font-size:1.7rem;flex-shrink:0}
+.comm-body h3{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.3rem}
+.comm-body p{color:var(--text2);font-size:.82rem;line-height:1.6}
+#publication{background:var(--bg2)}
+.pub-card{background:var(--card);border:1px solid var(--gold-border);border-radius:12px;padding:2.4rem;max-width:660px;margin-top:3rem;position:relative;overflow:hidden}
+.pub-card::before{content:'"';position:absolute;top:-.5rem;left:1.5rem;font-family:'Cormorant Garamond',serif;font-size:8rem;color:var(--gold-border);line-height:1;z-index:0}
+.pub-card>*{position:relative;z-index:1}
+.pub-card h3{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;color:var(--text);margin-bottom:.38rem}
+.pub-meta{color:var(--gold);font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.1em;margin-bottom:.85rem;display:block}
+.pub-card p{color:var(--text2);line-height:1.75}
+#contact{background:var(--bg);text-align:center}
+.contact-inner{max-width:580px;margin:0 auto}
+.contact-inner p{color:var(--text2);margin:1.3rem 0 2.3rem;line-height:1.75}
+.contact-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+footer{background:var(--bg);border-top:1px solid var(--gold-border);text-align:center;padding:2rem;color:var(--text3);font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.08em}
+footer span{color:var(--gold)}
+.modal-overlay{position:fixed;inset:0;z-index:2000;background:var(--modal-bg);backdrop-filter:blur(10px);display:flex;align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--bg2);border:1px solid var(--gold-border);border-radius:14px;max-width:860px;width:100%;padding:2.4rem;position:relative;transform:translateY(28px);transition:transform .3s;margin:auto}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-close{position:absolute;top:1.1rem;right:1.1rem;background:var(--bg3);border:1px solid var(--gold-border);color:var(--text2);cursor:pointer;width:34px;height:34px;border-radius:50%;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.modal-close:hover{background:var(--gold);color:var(--bg)}
+.modal h2{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;color:var(--text);margin-bottom:.32rem}
+.modal-award-badge{color:var(--gold);font-size:.76rem;font-family:'DM Mono',monospace;letter-spacing:.1em;margin-bottom:1rem;display:block}
+.modal p{color:var(--text2);line-height:1.82;margin-bottom:1rem;font-size:.92rem}
+.modal h3{font-family:'Cormorant Garamond',serif;font-size:1.18rem;color:var(--text);margin:1.3rem 0 .5rem}
+.modal ul{color:var(--text2);padding-left:1.2rem;line-height:1.9;font-size:.87rem}
+.modal ul li{margin-bottom:.18rem}
+.modal-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:.65rem;margin:1rem 0}
+.modal-gallery img{width:100%;border-radius:6px;border:1px solid var(--card-border);object-fit:cover}
+.modal-gallery img.wide{grid-column:1/-1}
+.modal-links{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.3rem}
+.modal-link{background:var(--gold-dim);border:1px solid var(--gold-border);color:var(--gold);padding:.45rem .95rem;border-radius:4px;text-decoration:none;font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.06em;transition:all .2s}
+.modal-link:hover{background:var(--gold);color:var(--bg)}
+.modal-stack{display:flex;flex-wrap:wrap;gap:.38rem;margin-top:.5rem}
+.modal-stack .tag{font-size:.68rem}
+.modal iframe{width:100%;height:330px;border-radius:8px;border:1px solid var(--card-border);margin:.75rem 0}
+.gold-divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:.85rem 0}
+@media(max-width:768px){.nav-links{display:none;position:fixed;top:64px;left:0;right:0;background:var(--bg2);flex-direction:column;padding:2rem;gap:1.5rem;border-bottom:1px solid var(--gold-border)}.nav-links.open{display:flex}.hamburger{display:flex}.about-grid{grid-template-columns:1fr;gap:2rem}.edu-grid{grid-template-columns:1fr}.projects-grid{grid-template-columns:1fr}h1{font-size:2.3rem}.award-badge{display:none}section{padding:4rem 1.5rem}.modal{padding:1.3rem}}
 </style>
 </head>
 <body>
-
-<!-- NAV -->
 <nav>
   <a href="#hero" class="nav-logo">RK</a>
   <ul class="nav-links" id="navLinks">
@@ -531,36 +164,37 @@ footer span { color: var(--gold); }
     <li><a href="#community">Community</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <div style="display:flex;align-items:center;gap:1rem;">
+  <div style="display:flex;align-items:center;gap:1rem">
     <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">☀ Light</button>
-    <div class="hamburger" onclick="toggleNav()" id="hamburger">
-      <span></span><span></span><span></span>
-    </div>
+    <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
   </div>
 </nav>
 
-<!-- HERO -->
 <section id="hero">
-  <div class="hero-grain"></div>
-  <div class="hero-glow"></div>
+  <div class="hero-grain"></div><div class="hero-glow"></div>
   <div class="hero-content">
-    <div class="avatar">RK</div>
+    <span class="hero-star">✦</span>
     <div class="hero-tag">// Oracle APEX · AI Engineer · Systems Builder</div>
     <h1>Rikzah <em>Noorul Huda</em><br>Khattal</h1>
-    <p class="hero-sub">Oracle APEX Cloud & Applications Engineer · AI-Driven Software Innovator · Global Winner NASA Space Apps Challenge 2024 · CS Valedictorian — University of West London 2025</p>
+    <p class="hero-sub">Oracle APEX Cloud & Applications Engineer · AI-Driven Software Innovator · Global Winner — NASA Space Apps Challenge 2024 · CS Valedictorian — University of West London 2025</p>
+    <div class="hero-highlights">
+      <span class="hl-pill">✦ NASA Global Winner</span>
+      <span class="hl-pill">🎓 University Valedictorian</span>
+      <span class="hl-pill">🏫 High School Valedictorian</span>
+      <span class="hl-pill">🏅 Hamdan Bin Rashid Nominee</span>
+      <span class="hl-pill">🇦🇪 UAE Hackathon Winner</span>
+      <span class="hl-pill">🌍 SSP International Qualifier</span>
+      <span class="hl-pill">🏦 FAB Hackathon Winner</span>
+    </div>
     <div class="hero-btns">
       <a href="https://github.com/RikzahK" target="_blank" class="btn-gold">⬡ GitHub</a>
       <a href="https://www.linkedin.com/in/rikzah-noorul-huda-khattal-78ab2b25b/" target="_blank" class="btn-outline">in LinkedIn</a>
       <a href="#projects" class="btn-outline">View Projects</a>
     </div>
   </div>
-  <div class="hero-scroll">
-    <span>scroll</span>
-    <div class="scroll-line"></div>
-  </div>
+  <div class="hero-scroll"><span>scroll</span><div class="scroll-line"></div></div>
 </section>
 
-<!-- ABOUT -->
 <section id="about">
   <div class="section-inner">
     <div class="section-label">About</div>
@@ -569,243 +203,110 @@ footer span { color: var(--gold); }
       <div class="about-text">
         <p>I'm an AI-focused software engineer and systems builder specializing in production-grade intelligent applications. I build real-world software systems deployed for practical usage — not prototypes.</p>
         <p>My focus spans AI integration into scalable architectures, backend systems, cloud platforms, and intelligent automation. Currently working as an Oracle Cloud Applications Engineer while exploring advanced AI and NLP systems at research level.</p>
-        <p>I design systems that merge AI + cloud + enterprise applications, with a strong commitment to measurable, real-world impact.</p>
+        <p>I design systems that merge AI + cloud + enterprise applications, with a commitment to measurable, real-world impact across industries from legal tech to pilgrimage safety to sustainability.</p>
         <div class="about-quote">"Technology must be practical, scalable, and deliver real measurable impact."</div>
       </div>
-      <div class="about-stats">
-        <div class="stat-card"><div class="stat-num">🌍</div><div class="stat-label">NASA Global Winner</div></div>
-        <div class="stat-card"><div class="stat-num">12</div><div class="stat-label">Projects Built</div></div>
-        <div class="stat-card"><div class="stat-num">6+</div><div class="stat-label">Awards & Wins</div></div>
-        <div class="stat-card"><div class="stat-num">93K</div><div class="stat-label">NASA Competitors</div></div>
+      <div class="vd-cards">
+        <div class="vd-card"><div class="vd-icon">✦</div><div><div class="vd-title">NASA Global Winner — Most Inspirational</div><div class="vd-sub">Space Apps Challenge 2024 · 93,000 participants</div></div></div>
+        <div class="vd-card"><div class="vd-icon">🎓</div><div><div class="vd-title">University Valedictorian</div><div class="vd-sub">BSc Computer Science · University of West London 2025</div></div></div>
+        <div class="vd-card"><div class="vd-icon">🏫</div><div><div class="vd-title">High School Valedictorian</div><div class="vd-sub">New Indian Model School · Sharjah, UAE</div></div></div>
+        <div class="vd-card"><div class="vd-icon">🏅</div><div><div class="vd-title">Hamdan Bin Rashid Foundation Nominee</div><div class="vd-sub">Distinguished Academic Performance · 21st Cycle</div></div></div>
+        <div class="vd-card"><div class="vd-icon">🇦🇪</div><div><div class="vd-title">UAE Hackathon National Winner</div><div class="vd-sub">SHOORA · AI Legal-Tech · Pioneers Track 2025</div></div></div>
+        <div class="vd-card"><div class="vd-icon">🌍</div><div><div class="vd-title">SSP International Qualifier</div><div class="vd-sub">Saudi Ministry of Hajj & Umrah · MURAFIQ 2025</div></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- AWARDS -->
 <section id="awards">
   <div class="section-inner">
     <div class="section-label">Recognition</div>
     <h2>Awards &amp; <em>Achievements</em></h2>
     <div class="awards-grid">
-
-      <div class="award-card">
-        <div class="award-medal">🥇</div>
-        <div class="award-body">
-          <h3>NASA Space Apps Challenge 2024</h3>
-          <div class="award-sub">Most Inspirational Project Award — Global Winner</div>
-          <p>Among 93,000 participants and 15,000 teams worldwide, achieved global recognition for Eco-Metropolis — an AI-driven sustainability simulation system powered by real NASA Earth datasets.</p>
-        </div>
-        <div class="award-badge">Global · 2024</div>
-      </div>
-
-      <div class="award-card">
-        <div class="award-medal">🥈</div>
-        <div class="award-body">
-          <h3>Hamdan Bin Rashid Foundation — Nominee</h3>
-          <div class="award-sub">Distinguished Academic Performance (21st Cycle)</div>
-          <p>Nominated by the Hamdan Bin Rashid Al Maktoum Foundation for Distinguished Academic Performance, recognizing academic excellence, leadership, and dedication.</p>
-        </div>
-        <div class="award-badge">UAE · Academic</div>
-      </div>
-
-      <div class="award-card">
-        <div class="award-medal">🥉</div>
-        <div class="award-body">
-          <h3>Valedictorian — University of West London</h3>
-          <div class="award-sub">BSc Computer Science — Top Graduate (2025)</div>
-          <p>Graduated as top student of the Computing cohort, recognized for academic excellence and leadership contribution throughout the program.</p>
-        </div>
-        <div class="award-badge">UWL · 2025</div>
-      </div>
-
-      <div class="award-card">
-        <div class="award-medal">🏅</div>
-        <div class="award-body">
-          <h3>UAE Hackathon 2025 — National Winner</h3>
-          <div class="award-sub">Pioneers Track · SHOORA AI Legal-Tech System</div>
-          <p>Won the national UAE Hackathon organized by the UAE government innovation authority, with SHOORA — an AI-powered legal intelligence platform combining NLP search and courtroom simulation.</p>
-        </div>
-        <div class="award-badge">UAE · 2025</div>
-      </div>
-
-      <div class="award-card">
-        <div class="award-medal">🏅</div>
-        <div class="award-body">
-          <h3>SSP Challenge 2025 — International Qualifier</h3>
-          <div class="award-sub">Saudi Ministry of Hajj & Umrah · MURAFIQ System</div>
-          <p>UAE Regional Winner and International Round Qualifier for the Sustainable Solutions for Pilgrims Challenge, with MURAFIQ — an AI + Drone + IoT smart pilgrimage ecosystem.</p>
-        </div>
-        <div class="award-badge">KSA · 2025</div>
-      </div>
-
-      <div class="award-card">
-        <div class="award-medal">🏅</div>
-        <div class="award-body">
-          <h3>First Abu Dhabi Bank Hackathon — Winner</h3>
-          <div class="award-sub">PayIt Digital Wallet Enhancement</div>
-          <p>Identified and resolved 10 critical issues plus 5 UX improvements in the PayIt Digital Wallet system. Conducted product enhancement research for enterprise banking infrastructure.</p>
-        </div>
-        <div class="award-badge">FAB · 2023</div>
-      </div>
-
+      <div class="award-card"><div class="award-medal">🥇</div><div class="award-body"><h3>NASA Space Apps Challenge 2024</h3><div class="award-sub">Most Inspirational Project Award — Global Winner</div><p>Among 93,000 participants and 15,000 teams worldwide, achieved global recognition for Eco-Metropolis — an AI-driven sustainability simulation powered by real NASA Earth datasets.</p></div><div class="award-badge">Global · 2024</div></div>
+      <div class="award-card"><div class="award-medal">🥈</div><div class="award-body"><h3>Hamdan Bin Rashid Foundation — Nominee</h3><div class="award-sub">Distinguished Academic Performance (21st Cycle)</div><p>Nominated by the Hamdan Bin Rashid Al Maktoum Foundation for Distinguished Academic Performance, recognizing academic excellence, leadership, and dedication.</p></div><div class="award-badge">UAE · Academic</div></div>
+      <div class="award-card"><div class="award-medal">🎓</div><div class="award-body"><h3>University Valedictorian — University of West London</h3><div class="award-sub">BSc Computer Science — Top Graduate (2025)</div><p>Graduated as the top student of the Computing cohort, recognized for academic excellence, leadership contribution, and outstanding achievement throughout the program.</p></div><div class="award-badge">UWL · 2025</div></div>
+      <div class="award-card"><div class="award-medal">🏫</div><div class="award-body"><h3>High School Valedictorian</h3><div class="award-sub">New Indian Model School — Sharjah, UAE</div><p>Graduated as top student of the high school cohort — the foundation of excellence that carried forward into university, hackathons, and global competition.</p></div><div class="award-badge">NIMS · UAE</div></div>
+      <div class="award-card"><div class="award-medal">🏅</div><div class="award-body"><h3>UAE Hackathon 2025 — National Winner</h3><div class="award-sub">Pioneers Track · SHOORA AI Legal-Tech System</div><p>Won the national UAE Hackathon organized by the UAE government innovation authority, with SHOORA — an AI-powered legal intelligence platform combining NLP search and courtroom simulation.</p></div><div class="award-badge">UAE · 2025</div></div>
+      <div class="award-card"><div class="award-medal">🌍</div><div class="award-body"><h3>SSP Challenge 2025 — International Qualifier</h3><div class="award-sub">Saudi Ministry of Hajj & Umrah · MURAFIQ System</div><p>UAE Regional Winner and International Round Qualifier for the Sustainable Solutions for Pilgrims Challenge, with MURAFIQ — an AI + Drone + IoT smart pilgrimage ecosystem.</p></div><div class="award-badge">KSA · 2025</div></div>
+      <div class="award-card"><div class="award-medal">🏦</div><div class="award-body"><h3>First Abu Dhabi Bank Hackathon — Winner</h3><div class="award-sub">PayIt Digital Wallet Enhancement · 2023</div><p>Identified and resolved 10 critical system issues plus 5 UX improvements in the PayIt Digital Wallet. Conducted enterprise banking product enhancement research.</p></div><div class="award-badge">FAB · 2023</div></div>
     </div>
   </div>
 </section>
 
-<!-- PROJECTS -->
 <section id="projects">
   <div class="section-inner">
     <div class="section-label">Work</div>
     <h2>Project <em>Showcase</em></h2>
-    <p style="color:var(--text2);margin-bottom:0.5rem;font-size:0.95rem;">Click any project card to view full details, images, and links.</p>
+    <p style="color:var(--text2);margin-bottom:.4rem;font-size:.92rem">Click any card for full details, images &amp; links.</p>
     <div class="projects-grid" id="projectsGrid"></div>
   </div>
 </section>
 
-<!-- SKILLS -->
 <section id="skills">
   <div class="section-inner">
     <div class="section-label">Expertise</div>
     <h2>Technical <em>Skills</em></h2>
     <div class="skills-groups">
-      <div class="skill-group">
-        <div class="skill-group-title">🤖 AI / ML</div>
-        <div class="skill-pills">
-          <span class="pill">TensorFlow</span><span class="pill">PyTorch</span><span class="pill">scikit-learn</span><span class="pill">Keras</span><span class="pill">OpenCV</span><span class="pill">InsightFace</span><span class="pill">MediaPipe</span><span class="pill">spaCy</span><span class="pill">NumPy</span><span class="pill">Pandas</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">⚙️ Backend & APIs</div>
-        <div class="skill-pills">
-          <span class="pill">FastAPI</span><span class="pill">Django</span><span class="pill">Flask</span><span class="pill">Node.js</span><span class="pill">Laravel</span><span class="pill">REST APIs</span><span class="pill">RAG Systems</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">🎨 Frontend</div>
-        <div class="skill-pills">
-          <span class="pill">React</span><span class="pill">TypeScript</span><span class="pill">Bootstrap</span><span class="pill">jQuery</span><span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">JavaScript</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">☁️ Cloud & Database</div>
-        <div class="skill-pills">
-          <span class="pill">Oracle APEX</span><span class="pill">Oracle Cloud</span><span class="pill">Oracle DB</span><span class="pill">Firebase</span><span class="pill">MySQL</span><span class="pill">MongoDB</span><span class="pill">AWS</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">🗣️ Languages</div>
-        <div class="skill-pills">
-          <span class="pill">Python</span><span class="pill">Java</span><span class="pill">SQL</span><span class="pill">PHP</span><span class="pill">R</span><span class="pill">JavaScript</span><span class="pill">HTML/CSS</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">🚀 DevOps & Tools</div>
-        <div class="skill-pills">
-          <span class="pill">Docker</span><span class="pill">Git</span><span class="pill">GitHub</span><span class="pill">VS Code</span><span class="pill">PyCharm</span><span class="pill">IntelliJ</span><span class="pill">Android Studio</span>
-        </div>
-      </div>
+      <div class="skill-group"><div class="skill-group-title">🤖 AI / ML</div><div class="skill-pills"><span class="pill">TensorFlow</span><span class="pill">PyTorch</span><span class="pill">scikit-learn</span><span class="pill">Keras</span><span class="pill">OpenCV</span><span class="pill">InsightFace</span><span class="pill">MediaPipe</span><span class="pill">spaCy</span><span class="pill">NumPy</span><span class="pill">Pandas</span></div></div>
+      <div class="skill-group"><div class="skill-group-title">⚙️ Backend & APIs</div><div class="skill-pills"><span class="pill">FastAPI</span><span class="pill">Django</span><span class="pill">Flask</span><span class="pill">Node.js</span><span class="pill">Laravel</span><span class="pill">REST APIs</span><span class="pill">RAG Systems</span></div></div>
+      <div class="skill-group"><div class="skill-group-title">🎨 Frontend</div><div class="skill-pills"><span class="pill">React</span><span class="pill">TypeScript</span><span class="pill">Bootstrap</span><span class="pill">jQuery</span><span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">JavaScript</span></div></div>
+      <div class="skill-group"><div class="skill-group-title">☁️ Cloud & Database</div><div class="skill-pills"><span class="pill">Oracle APEX</span><span class="pill">Oracle Cloud</span><span class="pill">Oracle DB</span><span class="pill">Firebase</span><span class="pill">MySQL</span><span class="pill">MongoDB</span><span class="pill">AWS</span></div></div>
+      <div class="skill-group"><div class="skill-group-title">🗣️ Languages</div><div class="skill-pills"><span class="pill">Python</span><span class="pill">Java</span><span class="pill">SQL</span><span class="pill">PHP</span><span class="pill">R</span><span class="pill">JavaScript</span><span class="pill">HTML/CSS</span></div></div>
+      <div class="skill-group"><div class="skill-group-title">🚀 DevOps & Tools</div><div class="skill-pills"><span class="pill">Docker</span><span class="pill">Git</span><span class="pill">GitHub</span><span class="pill">VS Code</span><span class="pill">PyCharm</span><span class="pill">IntelliJ</span><span class="pill">Android Studio</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- EDUCATION -->
 <section id="education">
   <div class="section-inner">
     <div class="section-label">Learning</div>
     <h2>Education &amp; <em>Certifications</em></h2>
     <div class="edu-grid">
-      <div class="edu-card">
-        <div class="edu-icon">🎓</div>
-        <h3>University of West London</h3>
-        <div class="edu-degree">BSc Computer Science — Valedictorian (2022–2025)</div>
-        <p>Top graduate of the Computing cohort. Editorial Board Member. Specializations in AI, Software Architecture, System Design, and advanced computing paradigms.</p>
-      </div>
-      <div class="edu-card">
-        <div class="edu-icon">🧠</div>
-        <h3>NPTEL — IITs & IISc India</h3>
-        <div class="edu-degree">Advanced Diploma in Brain & Behaviour</div>
-        <p>Neuroscience, Cognitive Psychology, Neural Mechanisms, Decision-making systems, Attention and memory networks.</p>
-      </div>
-      <div class="edu-card">
-        <div class="edu-icon">☁️</div>
-        <h3>Oracle University</h3>
-        <div class="edu-degree">Oracle APEX AI Application Development</div>
-        <p>OCI AI Services, Vector Search & RAG Systems, SQL and Cloud Application Design, Oracle APEX Foundations Certification.</p>
-      </div>
-      <div class="edu-card">
-        <div class="edu-icon">📜</div>
-        <h3>Additional Training</h3>
-        <div class="edu-degree">TCR Innovation — Full Stack & Data Science</div>
-        <p>Full Stack Web Development Program, Data Science & ML with Python, and LinkedIn Learning: Introduction to Web Design & Development.</p>
-      </div>
+      <div class="edu-card"><div class="edu-icon">🎓</div><h3>University of West London</h3><div class="edu-degree">BSc Computer Science — Valedictorian (2022–2025)</div><p>Top graduate of the Computing cohort. Editorial Board Member. AI, Software Architecture, System Design, and advanced computing.</p></div>
+      <div class="edu-card"><div class="edu-icon">🏫</div><h3>New Indian Model School</h3><div class="edu-degree">High School — Valedictorian · Sharjah, UAE</div><p>Top graduate of the high school cohort. Foundation of academic excellence and leadership that carried forward into university and global competition.</p></div>
+      <div class="edu-card"><div class="edu-icon">🧠</div><h3>NPTEL — IITs & IISc India</h3><div class="edu-degree">Advanced Diploma in Brain & Behaviour</div><p>Neuroscience, Cognitive Psychology, Neural Mechanisms, Decision-making systems, Attention and memory networks.</p></div>
+      <div class="edu-card"><div class="edu-icon">☁️</div><h3>Oracle University</h3><div class="edu-degree">Oracle APEX AI Application Development</div><p>OCI AI Services, Vector Search & RAG Systems, SQL and Cloud Application Design, Oracle APEX Foundations Certification.</p></div>
     </div>
-
-    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;margin:3rem 0 0.5rem;color:var(--text)">Certifications</h3>
-    <div class="gold-divider" style="margin-bottom:1.5rem"></div>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.55rem;margin:3rem 0 .4rem;color:var(--text)">Certifications</h3>
+    <div class="gold-divider" style="margin-bottom:1.3rem"></div>
     <div class="certs-grid">
       <div class="cert-card"><div class="cert-org">🌍 MBRSC</div><h4>Satellite Imagery & Geospatial Data Analytics Workshop</h4></div>
-      <div class="cert-card"><div class="cert-org">🚀 Sheraa</div><h4>Entrepreneurship & Innovation Program — Product Development & Prototyping</h4></div>
+      <div class="cert-card"><div class="cert-org">🚀 Sheraa</div><h4>Entrepreneurship & Innovation — Product Development & Prototyping</h4></div>
       <div class="cert-card"><div class="cert-org">🧠 PMI</div><h4>Public Speaking & Communication Certification</h4></div>
       <div class="cert-card"><div class="cert-org">🏆 GIMI</div><h4>Certified Innovation Catalyst — Leadership & Strategic Thinking</h4></div>
-      <div class="cert-card"><div class="cert-org">☁️ Oracle</div><h4>Oracle APEX Foundations Certification & Oracle Application Express Training</h4></div>
+      <div class="cert-card"><div class="cert-org">💻 TCR Innovation</div><h4>Full Stack Web Development & Data Science with Python</h4></div>
+      <div class="cert-card"><div class="cert-org">☁️ Oracle</div><h4>Oracle APEX Foundations & Oracle Application Express Training</h4></div>
       <div class="cert-card"><div class="cert-org">🌐 LinkedIn Learning</div><h4>Introduction to Web Design & Development</h4></div>
     </div>
   </div>
 </section>
 
-<!-- COMMUNITY -->
 <section id="community">
   <div class="section-inner">
     <div class="section-label">Impact</div>
     <h2>Community &amp; <em>Experience</em></h2>
     <div class="community-grid">
-      <div class="community-card">
-        <div class="comm-icon">📚</div>
-        <div class="comm-body">
-          <h3>Teaching Support</h3>
-          <p>New Indian Model School, Sharjah — Supported students with learning difficulties, helped with dyslexia-related literacy challenges, and improved student engagement and understanding.</p>
-        </div>
-      </div>
-      <div class="community-card">
-        <div class="comm-icon">🏛️</div>
-        <div class="comm-body">
-          <h3>Model United Nations — ECOSOC</h3>
-          <p>Delegate in the Economic & Social Council. Participated in global policy debates, developed diplomacy and communication skills through international simulation.</p>
-        </div>
-      </div>
-      <div class="community-card">
-        <div class="comm-icon">🌱</div>
-        <div class="comm-body">
-          <h3>BEEAH Sustainability Initiative</h3>
-          <p>Environmental innovation projects, sustainability-focused technology solutions, and team-based leadership experience in environmental advocacy.</p>
-        </div>
-      </div>
-      <div class="community-card">
-        <div class="comm-icon">🌐</div>
-        <div class="comm-body">
-          <h3>ESGRS Membership</h3>
-          <p>Emirati Society of GIS & Remote Sensing — active member of this professional geospatial technology community, staying current with remote sensing developments.</p>
-        </div>
-      </div>
+      <div class="community-card"><div class="comm-icon">📚</div><div class="comm-body"><h3>Teaching Support</h3><p>New Indian Model School — Supported students with learning difficulties, dyslexia-related literacy challenges, and improved student engagement and understanding.</p></div></div>
+      <div class="community-card"><div class="comm-icon">🏛️</div><div class="comm-body"><h3>Model United Nations — ECOSOC</h3><p>Delegate in the Economic & Social Council. Participated in global policy debates, developed diplomacy and communication skills through international simulation.</p></div></div>
+      <div class="community-card"><div class="comm-icon">🌱</div><div class="comm-body"><h3>BEEAH Sustainability Initiative</h3><p>Environmental innovation projects, sustainability-focused technology solutions, and team-based leadership in environmental advocacy.</p></div></div>
+      <div class="community-card"><div class="comm-icon">🌐</div><div class="comm-body"><h3>ESGRS Membership</h3><p>Emirati Society of GIS & Remote Sensing — active member of this professional geospatial technology community.</p></div></div>
     </div>
   </div>
 </section>
 
-<!-- PUBLICATION -->
 <section id="publication">
   <div class="section-inner">
     <div class="section-label">Writing</div>
     <h2>Publication</h2>
     <div class="pub-card">
       <h3>"It Is a Choice"</h3>
-      <div class="pub-meta">Young Times — Issue 99 · 2020</div>
-      <p>An early work of thought leadership focusing on the themes of decision-making and personal growth. Published in Young Times, marking one of the first formal written expressions of a philosophy that continues to drive the approach to engineering and innovation: that the path forward is always a deliberate choice.</p>
+      <span class="pub-meta">Young Times — Issue 99 · 2020</span>
+      <p>An early work of thought leadership focusing on decision-making and personal growth — published in Young Times as one of the first formal written expressions of a philosophy that continues to drive the approach to engineering and innovation: that the path forward is always a deliberate choice.</p>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
 <section id="contact">
   <div class="section-inner contact-inner">
     <div class="section-label" style="justify-content:center">Contact</div>
@@ -818,489 +319,89 @@ footer span { color: var(--gold); }
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <p>Built with precision · <span>Rikzah Noorul Huda Khattal</span> · Sharjah, UAE · <span>RikzahK.github.io</span></p>
-</footer>
+<footer><p>Built with precision · <span>Rikzah Noorul Huda Khattal</span> · Sharjah, UAE · <span>RikzahK.github.io</span></p></footer>
 
-<!-- MODAL -->
 <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
-  <div class="modal" id="modalContent">
-    <button class="modal-close" onclick="closeModal()">✕</button>
-    <div id="modalBody"></div>
-  </div>
+  <div class="modal"><button class="modal-close" onclick="closeModal()">✕</button><div id="modalBody"></div></div>
 </div>
 
 <script>
-// ── THEME ──
-function toggleTheme() {
-  const html = document.documentElement;
-  const isDark = html.getAttribute('data-theme') === 'dark';
-  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
-  document.getElementById('themeBtn').textContent = isDark ? '🌙 Dark' : '☀ Light';
-}
+function toggleTheme(){const h=document.documentElement,d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'light':'dark');document.getElementById('themeBtn').textContent=d?'🌙 Dark':'☀ Light';}
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open')}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
 
-// ── NAV ──
-function toggleNav() {
-  document.getElementById('navLinks').classList.toggle('open');
-}
-document.querySelectorAll('.nav-links a').forEach(a => {
-  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
-});
+// SVG CARD ILLUSTRATIONS — unique art for each project
+const S={
+eco:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="eg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#1a2a1a"/><stop offset="100%" stop-color="#0a0a0a"/></radialGradient></defs><rect width="400" height="200" fill="url(#eg)"/><circle cx="200" cy="90" r="80" fill="none" stroke="#c9a84c" stroke-width=".4" opacity=".15"/><circle cx="200" cy="90" r="55" fill="none" stroke="#c9a84c" stroke-width="1.2" opacity=".5"/><ellipse cx="200" cy="90" rx="23" ry="55" fill="none" stroke="#c9a84c" stroke-width=".8" opacity=".35"/><line x1="145" y1="90" x2="255" y2="90" stroke="#c9a84c" stroke-width=".8" opacity=".35"/><line x1="152" y1="67" x2="248" y2="67" stroke="#c9a84c" stroke-width=".5" opacity=".22"/><line x1="152" y1="113" x2="248" y2="113" stroke="#c9a84c" stroke-width=".5" opacity=".22"/><polygon points="172,122 180,96 188,122" fill="#2d6e2d" opacity=".95"/><polygon points="175,113 183,86 191,113" fill="#3a8a3a" opacity=".8"/><polygon points="212,122 220,96 228,122" fill="#2d6e2d" opacity=".95"/><polygon points="215,113 223,86 231,113" fill="#3a8a3a" opacity=".8"/><text x="196" y="78" font-size="15" fill="#c9a84c" opacity=".95">✦</text><circle cx="200" cy="90" r="57" fill="none" stroke="#c9a84c" stroke-width="2" opacity=".18"/><text x="200" y="163" text-anchor="middle" font-size="10" fill="#c9a84c" opacity=".7" font-family="monospace" letter-spacing="3">NASA · 2024</text><text x="200" y="179" text-anchor="middle" font-size="9" fill="#7a6e5a" font-family="monospace" letter-spacing="2">ECO-METROPOLIS</text></svg>`,
 
-// ── PROJECT DATA ──
-const projects = [
-  {
-    id: 1,
-    title: "Eco-Metropolis",
-    subtitle: "Sustainable City Simulation",
-    badge: "🏆 NASA Global Winner",
-    emoji: "🌍",
-    tags: ["NASA Data","Simulation","Sustainability","GIS","WebGL"],
-    summary: "A simulation-based sustainability education platform using real NASA Earth datasets to train users in urban planning, climate resilience, and disaster management systems.",
-    description: `Eco-Metropolis is an interactive sustainability simulation game built for NASA Space Apps Challenge 2024. It uses real NASA Earth datasets, environmental simulation logic, and role-based decision systems to teach users how cities can be designed sustainably under real-world climate constraints.`,
-    objectives: ["Teach sustainability using simulation (not theory)","Expose users to real climate data decision-making","Simulate urban planning under environmental constraints","Train systems thinking through gameplay"],
-    features: [
-      "Level 1 → Introductory sustainability awareness",
-      "Level 2 → Climate + infrastructure planning",
-      "Level 3 → Advanced data-driven ecological systems",
-      "Urban Planner role → city design optimization",
-      "Pisciculture Specialist → aquatic sustainability systems",
-      "Disaster Manager → emergency + flood control planning",
-      "Energy Consultant → energy efficiency optimization",
-      "Real-world quest logic: flood risk analysis, infrastructure stress modeling, resource optimization"
-    ],
-    dataSources: ["NASA Earth Observation datasets","UN-Habitat spatial data tools","EO4SDG sustainability datasets","ArcGIS land use models","Satellite imagery systems"],
-    stack: ["NASA Earth APIs","GIS Datasets","Satellite Imagery","Figma UI/UX","Web-based System"],
-    links: [
-      { label: "🎥 NASA Winner Announcement", url: "https://youtu.be/ZImWA8Kp20Y" },
-      { label: "📽 Project Demo Video", url: "https://youtu.be/FEjPrRmvWz8" },
-      { label: "🎮 Figma Prototype", url: "https://www.figma.com/design/vXe3xsi1o2AGTISsvGeKsv/NASA-HACKATHON?node-id=0-1&t=8Qqzf832YbK5EAaL-1" },
-      { label: "🌍 NASA Official Team Page", url: "https://www.spaceappschallenge.org/nasa-space-apps-2024/find-a-team/innovisionaries" }
-    ],
-    videos: ["https://www.youtube.com/embed/ZImWA8Kp20Y","https://www.youtube.com/embed/FEjPrRmvWz8"],
-    images: []
-  },
-  {
-    id: 2,
-    title: "SHOORA",
-    subtitle: "AI-Powered Digital Legal Library",
-    badge: "🏆 UAE Hackathon Winner 2025",
-    emoji: "⚖️",
-    thumb: "https://github.com/user-attachments/assets/3bbb098d-4a69-4f37-91af-27a818ff14c3",
-    tags: ["Python","FastAPI","MongoDB","spaCy","RAG","NLP","React"],
-    summary: "An AI-powered legal intelligence platform combining NLP search, RAG-based document retrieval, and courtroom simulation training for UAE judicial systems.",
-    description: `Shoora is an AI-powered legal intelligence platform designed to unify fragmented legal systems into a centralized intelligent search + training ecosystem. It combines legal search intelligence (NLP + RAG), court simulation training, multilingual legal access (English + Arabic), and government-grade legal data integration.`,
-    features: [
-      "NLP-based query understanding with RAG retrieval",
-      "Legal document ranking system & case law retrieval",
-      "AI Court Simulation Engine with decision tree logic",
-      "Conversational legal assistant (spaCy NER + hybrid reasoning)",
-      "Multilingual support — English + Arabic",
-      "Sign language mode (prototype stage)",
-      "Competitive with Westlaw & LexisNexis + unique court simulation"
-    ],
-    stack: ["Python","FastAPI","MongoDB","spaCy","RAG","OCR","BeautifulSoup","React","TypeScript","Figma"],
-    dataSources: [
-      "UAE Ministry of Justice Open Data",
-      "UAE Legislation Portal (uaelegislation.gov.ae)",
-      "Bayanat UAE Open Data",
-      "CourtListener API"
-    ],
-    links: [
-      { label: "🇦🇪 UAE MOJ Data", url: "https://www.moj.gov.ae/en/open-data.aspx" },
-      { label: "📜 UAE Legislation Portal", url: "https://uaelegislation.gov.ae/en" },
-      { label: "🌐 CourtListener API", url: "https://www.courtlistener.com/api/" }
-    ],
-    images: [
-      { src: "https://github.com/user-attachments/assets/3bbb098d-4a69-4f37-91af-27a818ff14c3", caption: "Shoora Platform Banner" },
-      { src: "https://github.com/user-attachments/assets/e55bb133-785d-4b79-90fd-1404df6244a6", caption: "Smart Legal Search Demo (NLP + RAG)" },
-      { src: "https://github.com/user-attachments/assets/d80c4b28-c6d4-41af-97dc-fb745bc9590c", caption: "AI Court Simulation Engine" }
-    ]
-  },
-  {
-    id: 3,
-    title: "MURAFIQ",
-    subtitle: "Intelligent Sustainable Companion for Pilgrims",
-    badge: "🌍 SSP International Qualifier",
-    emoji: "🕌",
-    thumb: "https://github.com/user-attachments/assets/cc922d0b-6405-476f-9f17-ecd88c1a0c33",
-    tags: ["AI","IoT","Drone","Computer Vision","Cloud","Real-time"],
-    summary: "An AI + IoT smart city system for pilgrimage safety — combining crowd monitoring drones, wearable IoT bracelets, and real-time transport intelligence for millions of Hajj pilgrims.",
-    description: `Murafiq is a multi-layer AI + IoT smart ecosystem designed to improve safety, logistics, and experience during Hajj and Umrah pilgrimages. It integrates AI-driven crowd intelligence, IoT wearable safety systems, smart transportation coordination, and emergency response automation.`,
-    features: [
-      "AI Drone System: real-time crowd density detection, heat zone identification, mist cooling response",
-      "IoT Smart Pilgrim Bracelet: GPS tracking, Emergency SOS, health monitoring, group coordination",
-      "Smart Camp Monitoring (Mina): AI occupancy detection, overcrowding prevention, real-time capacity alerts",
-      "Transport Intelligence: live bus tracking, route optimization AI, seat availability prediction",
-      "Pilgrim Dashboard: GPS navigation, tent assignment, heat alerts, SOS",
-      "Group Leader Dashboard: live group tracking, route deviation alerts, broadcast system",
-      "Volunteer Dashboard: crowd heatmaps, SOS routing, lost pilgrim tracking"
-    ],
-    stack: ["Computer Vision","Crowd AI","IoT Sensors","GPS Modules","Web Dashboards","Multilingual UI","Cloud Infrastructure"],
-    images: [
-      { src: "https://github.com/user-attachments/assets/cc922d0b-6405-476f-9f17-ecd88c1a0c33", caption: "System Overview Architecture", wide: true },
-      { src: "https://github.com/user-attachments/assets/4fad343e-f68c-4675-9744-86a948841b57", caption: "AI Drone Crowd Intelligence System" },
-      { src: "https://github.com/user-attachments/assets/27aaf747-79e4-4878-b403-5434567f07bb", caption: "IoT Smart Pilgrim Bracelet" },
-      { src: "https://github.com/user-attachments/assets/cab7c371-163a-4ed1-9538-93664ced2200", caption: "Smart Camp Monitoring (Mina)" },
-      { src: "https://github.com/user-attachments/assets/025865b8-2b7e-48f6-aebd-fb0651fb322f", caption: "Transport Intelligence System" },
-      { src: "https://github.com/user-attachments/assets/173a8333-3000-4588-ab79-72c43f688ae9", caption: "Pilgrim Dashboard" },
-      { src: "https://github.com/user-attachments/assets/ca6ea6c8-d742-432b-a758-e10c8aae4bac", caption: "Group Leader Dashboard" },
-      { src: "https://github.com/user-attachments/assets/16a3659c-5e0a-4dd4-8ff1-e7bafa8ee32d", caption: "Volunteer Dashboard" }
-    ],
-    links: []
-  },
-  {
-    id: 4,
-    title: "Global Enterprise Network Architecture",
-    subtitle: "ACME Corporation — Multi-Region Enterprise System",
-    badge: "🏢 Enterprise Design",
-    emoji: "🌐",
-    tags: ["Cisco","AWS","VLAN","RIP v2","Python","Security","Cloud"],
-    summary: "A secure, scalable, multi-region enterprise network architecture for ACME Corporation spanning UK, US, and India, with VLAN segmentation, hybrid topology, dynamic routing, and AWS cloud integration.",
-    description: `A FAANG-level enterprise network simulation spanning three global offices (UK HQ 300 staff, US 200, India 100). Implements hybrid Star + Mesh topology, VLAN-based department segmentation, RIP v2 dynamic routing, and full AWS cloud integration with VPC, S3, RDS, and CloudFront.`,
-    features: [
-      "Hybrid Star + Mesh topology across global branches",
-      "VLAN 10 (IT), VLAN 20 (HR), VLAN 30 (Finance) segmentation",
-      "RIP v2 dynamic routing protocol",
-      "DHCP-based automatic IP allocation",
-      "MAC address security enforcement",
-      "TLS/SSL encrypted inter-office communication",
-      "Role-Based Access Control (RBAC)",
-      "AWS VPC, S3, RDS, CloudFront integration",
-      "Switch port security in restrict mode"
-    ],
-    stack: ["Cisco Networking","AWS VPC/S3/RDS/CloudFront","VLAN","RIP v2","Python (Netmiko)","TLS/SSL","RBAC"],
-    images: [
-      { src: "https://github.com/user-attachments/assets/aecc1cd6-9a56-4ffa-bfd4-1fb825f02940", caption: "Global Topology", wide: true },
-      { src: "https://github.com/user-attachments/assets/7f9638ff-ea06-4b7d-945d-9dfe46bb7356", caption: "Routing & Connectivity" },
-      { src: "https://github.com/user-attachments/assets/065231bf-1a86-4806-8aa2-5760f4c8c804", caption: "Hardware Infrastructure" },
-      { src: "https://github.com/user-attachments/assets/827e8b32-872e-4fb9-821c-bbe8eea64d4c", caption: "Testing & Validation" },
-      { src: "https://github.com/user-attachments/assets/ca9dc432-4e33-4a93-b671-51ddf3145a30", caption: "Full Architecture Overview", wide: true }
-    ],
-    links: []
-  },
-  {
-    id: 5,
-    title: "UniConnect-AI",
-    subtitle: "Enterprise-Grade AI University Management Platform",
-    badge: "🎓 Enterprise AI Platform",
-    emoji: "🏛️",
-    tags: ["FastAPI","React","Oracle Cloud","OpenCV","InsightFace","NLP","Genetic Algorithm"],
-    summary: "A full-stack AI-powered university management system unifying academic operations — piloted at University of West London (RAK campus) — combining CV, NLP, and Genetic Algorithm optimization.",
-    description: `UniConnect-AI is a full-stack, AI-powered university management system developed as an in-house enterprise system and piloted at the University of West London (Ras Al Khaimah campus). It integrates AI (CV, NLP, Recommendation Systems), Genetic Algorithms for timetable optimization, real-time face recognition attendance, and Oracle Cloud-based scalable architecture.`,
-    features: [
-      "AI Attendance: Face recognition (InsightFace + OpenCV), ~94% accuracy, ~0.42s latency",
-      "Genetic Algorithm Timetable Engine: 98% conflict-free schedules, 89% efficiency improvement",
-      "AI Resume Analyzer: NLP (spaCy + Gemini API), ATS scoring, career gap detection, PDF export",
-      "Course Recommendation Engine: TF-IDF + cosine similarity, 87% recommendation accuracy",
-      "40–60% reduction in administrative workload",
-      "Real-time face recognition email alerts & Oracle DB logging",
-      "RBAC + JWT authentication security"
-    ],
-    stack: ["FastAPI","React","TypeScript","Oracle Cloud","InsightFace","OpenCV","MediaPipe","spaCy","Gemini API","Google Gemini","Genetic Algorithms","ApexCharts","Laravel"],
-    images: [],
-    links: []
-  },
-  {
-    id: 6,
-    title: "AI Face Recognition & Behavioral Monitoring",
-    subtitle: "Production-Grade Biometric Attendance + Behavioral Intelligence",
-    badge: "👁 Production AI System",
-    emoji: "👁️",
-    tags: ["Python","OpenCV","InsightFace","ArcFace","MediaPipe","React","Oracle DB"],
-    summary: "A production-grade AI biometric attendance system combining face recognition, behavioral state detection (active/drowsy/sleeping), anti-spoofing, and enterprise-grade security with Oracle database logging.",
-    description: `A production-grade AI surveillance and attendance system combining face recognition, behavioral intelligence, and anti-spoofing mechanisms for institutional environments. Designed for real-world deployment using ArcFace-based embeddings, cosine similarity matching, blink-based liveness detection, and Oracle secure storage.`,
-    features: [
-      "ArcFace-based face recognition with cosine similarity matching",
-      "Blink-based liveness detection (EAR temporal modeling) — anti-spoofing",
-      "Behavioral states: Active, Idle, Drowsy, Sleeping, Early Exit, Absent",
-      "Time-based attendance validation with automated email alerts",
-      "Role-Based Access Control (RBAC) with full audit logging",
-      "No raw image storage — encrypted Oracle database",
-      "Consent-based biometric enrollment",
-      "HTTPS-secured communication throughout"
-    ],
-    stack: ["Python","OpenCV","InsightFace (ArcFace)","MediaPipe","React.js","Oracle APEX","Oracle Cloud DB"],
-    images: [],
-    links: []
-  },
-  {
-    id: 7,
-    title: "Quick Cuisine",
-    subtitle: "Full-Stack Android Food Delivery & E-Commerce App",
-    badge: "📱 Production Android App",
-    emoji: "🍔",
-    thumb: "https://github.com/user-attachments/assets/7a9247c4-0814-4ba9-bbb3-8cc40a523636",
-    tags: ["Java","Android","Firebase","MVVM","AI Chatbot","Lottie"],
-    summary: "A production-ready full-stack Android food delivery & e-commerce application replicating real-world systems like Talabat/Uber Eats — with AI chatbot, Firebase real-time backend, and full admin panel.",
-    description: `Quick Cuisine is a production-ready full-stack Android food delivery & e-commerce application. It features Android MVVM architecture, Firebase real-time backend, an AI chatbot assistant (Brainshop AI), admin panel for full CRUD control, and a scalable cloud architecture.`,
-    features: [
-      "Dynamic home & categories with real-time Firestore sync",
-      "Advanced search system with RecyclerView modular adapters",
-      "AI Chatbot assistant (Brainshop AI + NLP)",
-      "Smooth Lottie UI animations",
-      "Full Admin Panel: CRUD for products, categories, orders",
-      "Firebase Storage media management system",
-      "Instant product updates (no refresh required)",
-      "GitHub Actions CI/CD + Firebase App Distribution ready",
-      "Crashlytics + Analytics integration ready"
-    ],
-    stack: ["Java (Android SDK)","MVVM + LiveData","Firebase Firestore","Firebase Auth","Firebase Storage","Brainshop AI","Lottie Animations","RecyclerView"],
-    images: [
-      { src: "https://github.com/user-attachments/assets/7a9247c4-0814-4ba9-bbb3-8cc40a523636", caption: "App Home Screen", wide: true },
-      { src: "https://github.com/user-attachments/assets/c0bf6bd5-6486-4044-ac9f-63155304bfbd", caption: "Dynamic Home & Categories" },
-      { src: "https://github.com/user-attachments/assets/06efb1ce-9989-45c1-a588-8889bc3bbad8", caption: "Advanced Search System" },
-      { src: "https://github.com/user-attachments/assets/8b999567-5ef1-4e33-8ba3-6c33d3f02b70", caption: "AI Chatbot Assistant" },
-      { src: "https://github.com/user-attachments/assets/59c1ba56-496b-4987-9274-0777bcc0441c", caption: "UI Animations" },
-      { src: "https://github.com/user-attachments/assets/30441fb8-88f1-4528-ab6a-3f82a33193d6", caption: "RecyclerView System" },
-      { src: "https://github.com/user-attachments/assets/6f01c449-4dfe-4932-b64d-97fbf0e89364", caption: "Admin Panel Dashboard" },
-      { src: "https://github.com/user-attachments/assets/38891454-0e18-4219-af62-58e91136741c", caption: "CRUD Operations" },
-      { src: "https://github.com/user-attachments/assets/86df46b6-493f-41db-b96c-10ad59a6c39b", caption: "Media Management" },
-      { src: "https://github.com/user-attachments/assets/6d756205-dcb2-46c1-bc95-a9548e113b74", caption: "Instant Product Updates" }
-    ],
-    links: []
-  },
-  {
-    id: 8,
-    title: "ChefMate",
-    subtitle: "Generative AI Culinary Companion",
-    badge: "🤖 AWS PartyRock",
-    emoji: "🍽️",
-    thumb: "https://github.com/user-attachments/assets/d01e15d4-5e59-4389-9fad-384631845f2d",
-    tags: ["AWS PartyRock","Generative AI","NLP","Nutrition AI"],
-    summary: "A generative AI cooking assistant built with PartyRock + AWS, generating personalized 3-course meals based on mood, dietary needs, and available ingredients — with step-by-step recipes and nutrition insights.",
-    description: `ChefMate is a generative AI cooking assistant built with PartyRock + AWS. It generates personalized 3-course meals based on mood, dietary preferences, and available ingredients, providing step-by-step recipes with images and nutrition/calorie insights. Featured on the AWS Community Blog.`,
-    features: [
-      "AI-generated 3-course meal plans",
-      "Step-by-step recipes with generated images",
-      "Nutrition & calorie insights per meal",
-      "Ingredient-based adaptive cooking suggestions",
-      "Interactive AI cooking assistant",
-      "Mood + dietary preference input system",
-      "Featured on AWS Community Blog"
-    ],
-    stack: ["AWS PartyRock","Generative AI (Claude)","NLP","Image Generation","Nutrition APIs"],
-    images: [
-      { src: "https://github.com/user-attachments/assets/d01e15d4-5e59-4389-9fad-384631845f2d", caption: "ChefMate Interface", wide: true },
-      { src: "https://github.com/user-attachments/assets/784d1826-a164-446d-a583-5225615c9498", caption: "Meal Generation UI" },
-      { src: "https://github.com/user-attachments/assets/3cd5c4c5-37ba-4b1e-b9f6-ec47efa1b001", caption: "Recipe Output View", wide: true }
-    ],
-    links: [
-      { label: "🍽 Try ChefMate Live", url: "https://partyrock.aws/u/lana-k/C9zYF7FpM/ChefMate" },
-      { label: "🎬 Demo Video", url: "https://youtu.be/HCukr7_ErbU" },
-      { label: "📝 AWS Blog Post", url: "https://community.aws/content/2dBprSx17kdT4dsWnJ29IKicmTd/chefmate" }
-    ]
-  },
-  {
-    id: 9,
-    title: "Web-Series Rating Prediction",
-    subtitle: "Machine Learning Content Rating System",
-    badge: "📊 ML Project",
-    emoji: "📈",
-    thumb: "https://github.com/user-attachments/assets/cfc610b3-64ae-4a8d-a691-60f74282ccc4",
-    tags: ["Python","scikit-learn","Linear Regression","EDA","Pandas","Jupyter"],
-    summary: "A machine learning system predicting web series ratings using metadata, viewer engagement, and content tags — with RMSE 0.578 and R² 0.501 on test data.",
-    description: `An ML project predicting web series ratings using metadata, viewer engagement, and content tag analysis. The anime_data.csv dataset includes title, media type, episodes, duration, studio, tags, engagement metrics (watched, votes, dropped), and ratings. Linear Regression gives interpretable results with strong generalization.`,
-    features: [
-      "Data cleaning & preprocessing pipeline",
-      "Feature engineering + categorical encoding",
-      "EDA: correlation analysis + distribution visualization",
-      "Linear Regression model with RMSE/MAE/R² evaluation",
-      "Test RMSE: 0.578, MAE: 0.471, R²: 0.501",
-      "Engagement metrics (votes + watched) = strongest predictors",
-      "Good generalization: Train vs Test performance aligned"
-    ],
-    stack: ["Python","scikit-learn","Pandas","NumPy","Matplotlib","Seaborn","Jupyter Notebook"],
-    images: [
-      { src: "https://github.com/user-attachments/assets/cfc610b3-64ae-4a8d-a691-60f74282ccc4", caption: "Project Overview", wide: true },
-      { src: "https://github.com/user-attachments/assets/7d049fce-376f-4f48-a99d-c896216eb5ee", caption: "Distribution Analysis" },
-      { src: "https://github.com/user-attachments/assets/dc0332cb-1969-4d80-b691-8dfed5258c2b", caption: "Correlation Heatmap" }
-    ],
-    links: [
-      { label: "⬡ GitHub Repository", url: "https://github.com/RikzahK/Web-Series-Rating-Prediction-Machine-Learning-Project.git" }
-    ]
-  },
-  {
-    id: 10,
-    title: "Advertisement Management System",
-    subtitle: "Java Enterprise Workflow Automation",
-    badge: "☕ Java Enterprise",
-    emoji: "📢",
-    tags: ["Java","OOP","Design Patterns","OCL","Unit Testing","MVC"],
-    summary: "An enterprise-grade Java system automating the full advertisement lifecycle — submission → validation → approval → processing → logging — using OOP, design patterns, and OCL constraints.",
-    description: `Enterprise-grade Java system automating the full advertisement lifecycle management pipeline. Uses Singleton pattern for centralized logging, MVC-style structure, role-based interfaces (Admin / Editor / Marketing / Processing), and OCL constraint validation to ensure business rule enforcement.`,
-    features: [
-      "Ad submission & tracking system",
-      "Editor approval/rejection workflow",
-      "Centralized logging (Singleton pattern)",
-      "Role-based interfaces: Admin, Editor, Marketing, Processing",
-      "OCL constraint validation for business rule enforcement",
-      "Full unit testing coverage",
-      "Workflow: Advertiser → Marketing → Editor → Admin → Processing → Logging"
-    ],
-    stack: ["Java","OOP","Singleton Pattern","MVC","OCL Constraints","Unit Testing","Swing UI"],
-    images: [
-      { src: "https://github.com/user-attachments/assets/947f83ec-6372-4dda-b19c-ed8bf59c6088", caption: "Splash Screen" },
-      { src: "https://github.com/user-attachments/assets/f45a9373-c28d-4d92-985b-2e9b4f59e601", caption: "Main Menu" },
-      { src: "https://github.com/user-attachments/assets/82029893-270d-4b94-afe9-87b8bfe462f2", caption: "Marketing Interface" },
-      { src: "https://github.com/user-attachments/assets/5f83e584-5300-4a05-a24a-9cab32e3063f", caption: "Editor Interface" },
-      { src: "https://github.com/user-attachments/assets/18ac8d4f-d694-4315-8bef-513f01604f44", caption: "Processing Center" },
-      { src: "https://github.com/user-attachments/assets/cf114f81-0dbc-4d17-86e2-8ff69cbfe3c7", caption: "Admin Interface" }
-    ],
-    links: []
-  },
-  {
-    id: 11,
-    title: "Accounting Invoice Management System",
-    subtitle: "Flask-Based Finance Management Web App",
-    badge: "💼 Full Stack Web",
-    emoji: "🧾",
-    thumb: "https://github.com/user-attachments/assets/d404b02c-de34-48c2-a069-3e883de2298c",
-    tags: ["Python","Flask","SQLAlchemy","HTML5","CSS3","Bootstrap","MySQL"],
-    summary: "A full-stack web application for creating, managing, and tracking invoices, customers, and products — with role-based access control, revenue analytics dashboard, and PDF export support.",
-    description: `The Accounting Invoice Management System is a full-stack web application for creating, managing, and tracking invoices, customers, and products with a clean automated workflow. Built with Python Flask, SQLAlchemy ORM, and Bootstrap-responsive UI.`,
-    features: [
-      "Invoice creation, editing, and real-time tracking",
-      "Product & inventory management system",
-      "Customer database management",
-      "Role-based access control (RBAC)",
-      "Revenue & invoice analytics dashboard",
-      "PDF export & print support",
-      "Responsive UI for all devices",
-      "Clean MVC architecture with secure session handling"
-    ],
-    stack: ["Python","Flask","SQLAlchemy","HTML5","CSS3","Bootstrap","JavaScript","SQLite/MySQL"],
-    images: [
-      { src: "https://github.com/user-attachments/assets/d404b02c-de34-48c2-a069-3e883de2298c", caption: "Invoice Management Dashboard", wide: true }
-    ],
-    links: [
-      { label: "⬡ GitHub Repository", url: "https://github.com/RikzahK/Accounting-Invoice-management--Web-Application-project.git" }
-    ]
-  },
-  {
-    id: 12,
-    title: "Advanced Calculator",
-    subtitle: "Apple-Themed Android Studio App",
-    badge: "📱 Android App",
-    emoji: "🔢",
-    tags: ["Java","Android Studio","XML","Apple UI","Material Design"],
-    summary: "A production-quality Android calculator app with an Apple-inspired UI/UX — featuring scientific operations, smooth animations, and a premium polished design aesthetic.",
-    description: `An Apple-themed advanced calculator built in Android Studio with production-quality UI. Features a clean, polished interface inspired by iOS calculator aesthetics, implemented in Java with XML layouts and smooth interactions.`,
-    features: [
-      "Apple-inspired premium UI/UX design",
-      "Scientific calculator operations",
-      "Smooth button animations and transitions",
-      "Clean XML layout architecture",
-      "Production-quality Android design patterns",
-      "Material Design principles applied"
-    ],
-    stack: ["Java","Android Studio","XML Layouts","Material Design"],
-    images: [],
-    links: []
-  }
+shoora:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d0d1a"/><stop offset="100%" stop-color="#0a0a0a"/></linearGradient></defs><rect width="400" height="200" fill="url(#sg)"/><line x1="200" y1="38" x2="200" y2="142" stroke="#c9a84c" stroke-width="1.5" opacity=".7"/><line x1="136" y1="73" x2="264" y2="73" stroke="#c9a84c" stroke-width="1.5" opacity=".7"/><line x1="152" y1="73" x2="146" y2="100" stroke="#c9a84c" stroke-width="1" opacity=".6"/><line x1="168" y1="73" x2="162" y2="100" stroke="#c9a84c" stroke-width="1" opacity=".6"/><ellipse cx="154" cy="100" rx="16" ry="5" fill="none" stroke="#c9a84c" stroke-width="1.2" opacity=".7"/><line x1="231" y1="73" x2="237" y2="100" stroke="#c9a84c" stroke-width="1" opacity=".6"/><line x1="247" y1="73" x2="253" y2="100" stroke="#c9a84c" stroke-width="1" opacity=".6"/><ellipse cx="244" cy="100" rx="16" ry="5" fill="none" stroke="#c9a84c" stroke-width="1.2" opacity=".7"/><circle cx="126" cy="133" r="6" fill="none" stroke="#c9a84c" stroke-width="1" opacity=".5"/><circle cx="160" cy="147" r="6" fill="none" stroke="#c9a84c" stroke-width="1" opacity=".5"/><circle cx="200" cy="152" r="6" fill="none" stroke="#c9a84c" stroke-width="1" opacity=".5"/><circle cx="240" cy="147" r="6" fill="none" stroke="#c9a84c" stroke-width="1" opacity=".5"/><circle cx="274" cy="133" r="6" fill="none" stroke="#c9a84c" stroke-width="1" opacity=".5"/><line x1="132" y1="133" x2="154" y2="147" stroke="#c9a84c" stroke-width=".7" opacity=".3"/><line x1="166" y1="147" x2="194" y2="152" stroke="#c9a84c" stroke-width=".7" opacity=".3"/><line x1="206" y1="152" x2="234" y2="147" stroke="#c9a84c" stroke-width=".7" opacity=".3"/><line x1="246" y1="147" x2="268" y2="133" stroke="#c9a84c" stroke-width=".7" opacity=".3"/><circle cx="200" cy="73" r="5" fill="#c9a84c" opacity=".85"/><text x="200" y="168" text-anchor="middle" font-size="10" fill="#c9a84c" opacity=".7" font-family="monospace" letter-spacing="3">UAE WINNER 2025</text><text x="200" y="183" text-anchor="middle" font-size="9" fill="#7a6e5a" font-family="monospace" letter-spacing="2">SHOORA · AI LEGAL</text></svg>`,
+
+murafiq:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="mg" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#1a1206"/><stop offset="100%" stop-color="#0a0a0a"/></radialGradient></defs><rect width="400" height="200" fill="url(#mg)"/><ellipse cx="200" cy="120" rx="56" ry="38" fill="#1a1206" stroke="#c9a84c" stroke-width="1.2" opacity=".6"/><rect x="154" y="94" width="92" height="26" fill="#1a1206" stroke="#c9a84c" stroke-width="1" opacity=".5"/><rect x="136" y="70" width="14" height="52" fill="none" stroke="#c9a84c" stroke-width="1" opacity=".5"/><polygon points="143,58 136,70 150,70" fill="#c9a84c" opacity=".65"/><rect x="250" y="70" width="14" height="52" fill="none" stroke="#c9a84c" stroke-width="1" opacity=".5"/><polygon points="257,58 250,70 264,70" fill="#c9a84c" opacity=".65"/><circle cx="200" cy="43" r="8" fill="none" stroke="#c9a84c" stroke-width="1.5" opacity=".85"/><line x1="200" y1="35" x2="200" y2="27" stroke="#c9a84c" stroke-width="1" opacity=".6"/><line x1="192" y1="43" x2="181" y2="40" stroke="#c9a84c" stroke-width="1" opacity=".6"/><line x1="208" y1="43" x2="219" y2="40" stroke="#c9a84c" stroke-width="1" opacity=".6"/><circle cx="181" cy="39" r="4" fill="none" stroke="#c9a84c" stroke-width="1" opacity=".5"/><circle cx="219" cy="39" r="4" fill="none" stroke="#c9a84c" stroke-width="1" opacity=".5"/><circle cx="200" cy="43" r="16" fill="none" stroke="#c9a84c" stroke-width=".6" opacity=".3"/><circle cx="200" cy="43" r="26" fill="none" stroke="#c9a84c" stroke-width=".4" opacity=".18"/><circle cx="96" cy="140" r="5" fill="#c9a84c" opacity=".5"/><circle cx="304" cy="140" r="5" fill="#c9a84c" opacity=".5"/><line x1="101" y1="140" x2="148" y2="138" stroke="#c9a84c" stroke-width=".6" opacity=".25"/><line x1="252" y1="138" x2="299" y2="140" stroke="#c9a84c" stroke-width=".6" opacity=".25"/><text x="200" y="170" text-anchor="middle" font-size="10" fill="#c9a84c" opacity=".7" font-family="monospace" letter-spacing="3">KSA · SSP 2025</text><text x="200" y="185" text-anchor="middle" font-size="9" fill="#7a6e5a" font-family="monospace" letter-spacing="2">MURAFIQ · AI + IoT</text></svg>`,
+
+network:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="ng" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#0d1520"/><stop offset="100%" stop-color="#0a0a0a"/></radialGradient></defs><rect width="400" height="200" fill="url(#ng)"/><circle cx="200" cy="78" r="13" fill="#0d1520" stroke="#c9a84c" stroke-width="2" opacity=".9"/><text x="200" y="82" text-anchor="middle" font-size="8" fill="#c9a84c" font-family="monospace">HQ</text><circle cx="102" cy="140" r="11" fill="#0d1520" stroke="#c9a84c" stroke-width="1.5" opacity=".7"/><text x="102" y="144" text-anchor="middle" font-size="7" fill="#c9a84c" font-family="monospace">US</text><circle cx="298" cy="140" r="11" fill="#0d1520" stroke="#c9a84c" stroke-width="1.5" opacity=".7"/><text x="298" y="144" text-anchor="middle" font-size="7" fill="#c9a84c" font-family="monospace">IN</text><circle cx="200" cy="154" r="10" fill="#0d1520" stroke="#c9a84c" stroke-width="1.2" opacity=".6"/><text x="200" y="158" text-anchor="middle" font-size="7" fill="#c9a84c" font-family="monospace">UK</text><line x1="200" y1="91" x2="112" y2="131" stroke="#c9a84c" stroke-width="1.2" opacity=".5" stroke-dasharray="4,3"/><line x1="200" y1="91" x2="288" y2="131" stroke="#c9a84c" stroke-width="1.2" opacity=".5" stroke-dasharray="4,3"/><line x1="200" y1="91" x2="200" y2="145" stroke="#c9a84c" stroke-width="1.2" opacity=".5" stroke-dasharray="4,3"/><line x1="113" y1="140" x2="191" y2="154" stroke="#c9a84c" stroke-width=".8" opacity=".3" stroke-dasharray="3,4"/><line x1="287" y1="140" x2="209" y2="154" stroke="#c9a84c" stroke-width=".8" opacity=".3" stroke-dasharray="3,4"/><circle cx="200" cy="78" r="32" fill="none" stroke="#c9a84c" stroke-width=".5" opacity=".18"/><text x="144" y="107" font-size="7" fill="#c9a84c" opacity=".5" font-family="monospace">VLAN 10</text><text x="232" y="107" font-size="7" fill="#c9a84c" opacity=".5" font-family="monospace">VLAN 20</text><rect x="170" y="50" width="60" height="17" rx="3" fill="none" stroke="#c9a84c" stroke-width=".8" opacity=".4"/><text x="200" y="62" text-anchor="middle" font-size="7" fill="#c9a84c" opacity=".6" font-family="monospace">AWS CLOUD</text><text x="200" y="178" text-anchor="middle" font-size="9" fill="#7a6e5a" font-family="monospace" letter-spacing="2">ENTERPRISE NETWORK</text></svg>`,
+
+uniconnect:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="ug" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#0d0d20"/><stop offset="100%" stop-color="#0a0a0a"/></radialGradient></defs><rect width="400" height="200" fill="url(#ug)"/><rect x="158" y="88" width="84" height="62" fill="none" stroke="#c9a84c" stroke-width="1.2" opacity=".6"/><polygon points="200,62 153,88 247,88" fill="none" stroke="#c9a84c" stroke-width="1.5" opacity=".7"/><rect x="170" y="98" width="15" height="12" fill="#c9a84c" opacity=".2" rx="1"/><rect x="192" y="98" width="15" height="12" fill="#c9a84c" opacity=".2" rx="1"/><rect x="214" y="98" width="15" height="12" fill="#c9a84c" opacity=".2" rx="1"/><rect x="186" y="120" width="28" height="30" fill="#c9a84c" opacity=".12" rx="1"/><ellipse cx="200" cy="118" rx="82" ry="32" fill="none" stroke="#c9a84c" stroke-width=".8" opacity=".3" stroke-dasharray="4,4"/><circle cx="118" cy="118" r="5" fill="#c9a84c" opacity=".6"/><circle cx="282" cy="118" r="5" fill="#c9a84c" opacity=".6"/><circle cx="200" cy="86" r="4" fill="#c9a84c" opacity=".5"/><circle cx="200" cy="150" r="4" fill="#c9a84c" opacity=".5"/><line x1="123" y1="118" x2="158" y2="116" stroke="#c9a84c" stroke-width=".7" opacity=".3"/><line x1="242" y1="116" x2="277" y2="118" stroke="#c9a84c" stroke-width=".7" opacity=".3"/><text x="105" y="136" font-size="7" fill="#c9a84c" opacity=".5" font-family="monospace">Oracle</text><text x="270" y="136" font-size="7" fill="#c9a84c" opacity=".5" font-family="monospace">React</text><text x="183" y="46" font-size="7" fill="#c9a84c" opacity=".5" font-family="monospace">FastAPI</text><text x="200" y="172" text-anchor="middle" font-size="9" fill="#7a6e5a" font-family="monospace" letter-spacing="2">UNICONNECT-AI</text></svg>`,
+
+face:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="fg" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#100d0a"/><stop offset="100%" stop-color="#0a0a0a"/></radialGradient></defs><rect width="400" height="200" fill="url(#fg)"/><rect x="150" y="28" width="100" height="114" rx="4" fill="none" stroke="#c9a84c" stroke-width="1.2" opacity=".5"/><polyline points="150,50 150,28 172,28" fill="none" stroke="#c9a84c" stroke-width="2.5" opacity=".9"/><polyline points="228,28 250,28 250,50" fill="none" stroke="#c9a84c" stroke-width="2.5" opacity=".9"/><polyline points="150,120 150,142 172,142" fill="none" stroke="#c9a84c" stroke-width="2.5" opacity=".9"/><polyline points="228,142 250,142 250,120" fill="none" stroke="#c9a84c" stroke-width="2.5" opacity=".9"/><ellipse cx="200" cy="82" rx="33" ry="39" fill="none" stroke="#c9a84c" stroke-width="1" opacity=".4"/><ellipse cx="188" cy="72" rx="6" ry="4" fill="none" stroke="#c9a84c" stroke-width="1.2" opacity=".7"/><ellipse cx="212" cy="72" rx="6" ry="4" fill="none" stroke="#c9a84c" stroke-width="1.2" opacity=".7"/><circle cx="188" cy="72" r="2" fill="#c9a84c" opacity=".65"/><circle cx="212" cy="72" r="2" fill="#c9a84c" opacity=".65"/><polyline points="200,77 196,88 204,88" fill="none" stroke="#c9a84c" stroke-width=".8" opacity=".4"/><path d="M190 96 Q200 103 210 96" fill="none" stroke="#c9a84c" stroke-width="1" opacity=".5"/><line x1="153" y1="90" x2="247" y2="90" stroke="#c9a84c" stroke-width="1.5" opacity=".4" stroke-dasharray="3,2"/><circle cx="182" cy="66" r="2" fill="#c9a84c" opacity=".5"/><circle cx="218" cy="66" r="2" fill="#c9a84c" opacity=".5"/><circle cx="200" cy="58" r="2" fill="#c9a84c" opacity=".5"/><circle cx="174" cy="84" r="2" fill="#c9a84c" opacity=".4"/><circle cx="226" cy="84" r="2" fill="#c9a84c" opacity=".4"/><text x="200" y="160" text-anchor="middle" font-size="8" fill="#c9a84c" opacity=".6" font-family="monospace">IDENTITY VERIFIED ✓</text><text x="200" y="178" text-anchor="middle" font-size="9" fill="#7a6e5a" font-family="monospace" letter-spacing="2">AI BIOMETRIC SYSTEM</text></svg>`,
+
+quickcuisine:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="qg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#150d05"/><stop offset="100%" stop-color="#0a0a0a"/></radialGradient></defs><rect width="400" height="200" fill="url(#qg)"/><rect x="160" y="18" width="80" height="138" rx="11" fill="none" stroke="#c9a84c" stroke-width="1.5" opacity=".7"/><rect x="165" y="26" width="70" height="122" rx="7" fill="#150d05" opacity=".85"/><rect x="168" y="30" width="64" height="20" rx="3" fill="#c9a84c" opacity=".15"/><text x="200" y="44" text-anchor="middle" font-size="7" fill="#c9a84c" opacity=".8" font-family="monospace">Quick Cuisine</text><text x="182" y="68" font-size="16">🍔</text><text x="202" y="68" font-size="16">🍕</text><rect x="169" y="76" width="62" height="7" rx="2" fill="#c9a84c" opacity=".12"/><rect x="169" y="87" width="46" height="6" rx="2" fill="#c9a84c" opacity=".09"/><rect x="169" y="97" width="54" height="6" rx="2" fill="#c9a84c" opacity=".09"/><rect x="173" y="112" width="54" height="17" rx="4" fill="#c9a84c" opacity=".25"/><text x="200" y="124" text-anchor="middle" font-size="7" fill="#c9a84c" font-family="monospace">ORDER NOW</text><circle cx="116" cy="83" r="20" fill="none" stroke="#c9a84c" stroke-width=".8" opacity=".3" stroke-dasharray="3,3"/><circle cx="284" cy="83" r="20" fill="none" stroke="#c9a84c" stroke-width=".8" opacity=".3" stroke-dasharray="3,3"/><text x="108" y="87" text-anchor="middle" font-size="10" fill="#c9a84c" opacity=".5">🔥</text><text x="276" y="87" text-anchor="middle" font-size="9" fill="#c9a84c" opacity=".5" font-family="monospace">AI</text><text x="200" y="173" text-anchor="middle" font-size="9" fill="#7a6e5a" font-family="monospace" letter-spacing="2">QUICK CUISINE · ANDROID</text></svg>`,
+
+chefmate:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="cg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#150a05"/><stop offset="100%" stop-color="#0a0a0a"/></radialGradient></defs><rect width="400" height="200" fill="url(#cg)"/><ellipse cx="200" cy="86" rx="29" ry="23" fill="none" stroke="#c9a84c" stroke-width="1.5" opacity=".7"/><rect x="172" y="88" width="56" height="29" rx="0" fill="none" stroke="#c9a84c" stroke-width="1.2" opacity=".6"/><line x1="172" y1="117" x2="228" y2="117" stroke="#c9a84c" stroke-width="1.5" opacity=".6"/><text x="178" y="76" font-size="11" fill="#c9a84c" opacity=".75">✦</text><text x="199" y="70" font-size="9" fill="#c9a84c" opacity=".5">✦</text><text x="217" y="74" font-size="11" fill="#c9a84c" opacity=".75">✦</text><ellipse cx="200" cy="148" rx="40" ry="10" fill="none" stroke="#c9a84c" stroke-width="1.2" opacity=".5"/><ellipse cx="200" cy="148" rx="28" ry="7" fill="#c9a84c" opacity=".08"/><text x="183" y="145" font-size="13" fill="#c9a84c" opacity=".5">🍽</text><rect x="308" y="28" width="50" height="22" rx="4" fill="none" stroke="#c9a84c" stroke-width=".8" opacity=".4"/><text x="333" y="42" text-anchor="middle" font-size="7" fill="#c9a84c" opacity=".6" font-family="monospace">AWS ☁</text><line x1="308" y1="39" x2="230" y2="76" stroke="#c9a84c" stroke-width=".6" opacity=".25" stroke-dasharray="3,3"/><text x="200" y="173" text-anchor="middle" font-size="9" fill="#7a6e5a" font-family="monospace" letter-spacing="2">CHEFMATE · AWS PARTYROCK</text></svg>`,
+
+ml:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a0d15"/><stop offset="100%" stop-color="#0a0a0a"/></linearGradient></defs><rect width="400" height="200" fill="url(#mlg)"/><line x1="78" y1="152" x2="322" y2="152" stroke="#c9a84c" stroke-width="1" opacity=".4"/><line x1="78" y1="28" x2="78" y2="152" stroke="#c9a84c" stroke-width="1" opacity=".4"/><line x1="78" y1="110" x2="322" y2="110" stroke="#c9a84c" stroke-width=".4" opacity=".15"/><line x1="78" y1="68" x2="322" y2="68" stroke="#c9a84c" stroke-width=".4" opacity=".15"/><line x1="160" y1="28" x2="160" y2="152" stroke="#c9a84c" stroke-width=".4" opacity=".15"/><line x1="242" y1="28" x2="242" y2="152" stroke="#c9a84c" stroke-width=".4" opacity=".15"/><polyline points="90,132 132,118 172,106 212,90 252,76 292,62 312,57" fill="none" stroke="#c9a84c" stroke-width="2" opacity=".8"/><circle cx="100" cy="127" r="3.5" fill="#c9a84c" opacity=".7"/><circle cx="142" cy="116" r="3.5" fill="#c9a84c" opacity=".7"/><circle cx="177" cy="108" r="3.5" fill="#c9a84c" opacity=".7"/><circle cx="212" cy="91" r="3.5" fill="#c9a84c" opacity=".7"/><circle cx="247" cy="79" r="3.5" fill="#c9a84c" opacity=".7"/><circle cx="282" cy="65" r="3.5" fill="#c9a84c" opacity=".7"/><circle cx="307" cy="60" r="3.5" fill="#c9a84c" opacity=".7"/><circle cx="120" cy="133" r="2" fill="#c9a84c" opacity=".35"/><circle cx="157" cy="100" r="2" fill="#c9a84c" opacity=".35"/><circle cx="225" cy="96" r="2" fill="#c9a84c" opacity=".35"/><rect x="282" y="100" width="42" height="20" rx="3" fill="none" stroke="#c9a84c" stroke-width=".8" opacity=".4"/><text x="303" y="113" text-anchor="middle" font-size="8" fill="#c9a84c" opacity=".7" font-family="monospace">R²=0.5</text><text x="192" y="167" font-size="7" fill="#c9a84c" opacity=".4" font-family="monospace">engagement</text><text x="200" y="185" text-anchor="middle" font-size="9" fill="#7a6e5a" font-family="monospace" letter-spacing="2">ML RATING PREDICTION</text></svg>`,
+
+advert:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f0d08"/><stop offset="100%" stop-color="#0a0a0a"/></linearGradient></defs><rect width="400" height="200" fill="url(#ag)"/><rect x="28" y="85" width="54" height="30" rx="4" fill="none" stroke="#c9a84c" stroke-width="1" opacity=".6"/><text x="55" y="104" text-anchor="middle" font-size="7" fill="#c9a84c" opacity=".7" font-family="monospace">Advertiser</text><line x1="82" y1="100" x2="98" y2="100" stroke="#c9a84c" stroke-width="1" opacity=".5"/><polygon points="98,96 106,100 98,104" fill="#c9a84c" opacity=".5"/><rect x="106" y="85" width="54" height="30" rx="4" fill="none" stroke="#c9a84c" stroke-width="1" opacity=".6"/><text x="133" y="104" text-anchor="middle" font-size="7" fill="#c9a84c" opacity=".7" font-family="monospace">Marketing</text><line x1="160" y1="100" x2="176" y2="100" stroke="#c9a84c" stroke-width="1" opacity=".5"/><polygon points="176,96 184,100 176,104" fill="#c9a84c" opacity=".5"/><rect x="184" y="85" width="44" height="30" rx="4" fill="none" stroke="#c9a84c" stroke-width="1.5" opacity=".85"/><text x="206" y="104" text-anchor="middle" font-size="7" fill="#c9a84c" font-family="monospace">Editor</text><line x1="228" y1="100" x2="244" y2="100" stroke="#c9a84c" stroke-width="1" opacity=".5"/><polygon points="244,96 252,100 244,104" fill="#c9a84c" opacity=".5"/><rect x="252" y="85" width="44" height="30" rx="4" fill="none" stroke="#c9a84c" stroke-width="1" opacity=".6"/><text x="274" y="104" text-anchor="middle" font-size="7" fill="#c9a84c" opacity=".7" font-family="monospace">Admin</text><line x1="296" y1="100" x2="312" y2="100" stroke="#c9a84c" stroke-width="1" opacity=".5"/><polygon points="312,96 320,100 312,104" fill="#c9a84c" opacity=".5"/><rect x="320" y="85" width="44" height="30" rx="4" fill="none" stroke="#c9a84c" stroke-width="1" opacity=".6"/><text x="342" y="104" text-anchor="middle" font-size="7" fill="#c9a84c" opacity=".7" font-family="monospace">Logging</text><ellipse cx="200" cy="50" rx="23" ry="8" fill="none" stroke="#c9a84c" stroke-width="1.2" opacity=".5"/><rect x="177" y="49" width="46" height="27" fill="none" stroke="#c9a84c" stroke-width="1" opacity=".4"/><path d="M223 54 Q233 60 223 67" fill="none" stroke="#c9a84c" stroke-width="1.2" opacity=".5"/><text x="200" y="66" text-anchor="middle" font-size="8" fill="#c9a84c" opacity=".55" font-family="monospace">Java ☕</text><text x="200" y="163" text-anchor="middle" font-size="9" fill="#7a6e5a" font-family="monospace" letter-spacing="2">AD MANAGEMENT · JAVA</text></svg>`,
+
+invoice:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a100d"/><stop offset="100%" stop-color="#0a0a0a"/></linearGradient></defs><rect width="400" height="200" fill="url(#ig)"/><rect x="128" y="24" width="144" height="122" rx="4" fill="#0a100d" stroke="#c9a84c" stroke-width="1.2" opacity=".7"/><rect x="128" y="24" width="144" height="23" rx="4" fill="#c9a84c" opacity=".15"/><text x="200" y="39" text-anchor="middle" font-size="8" fill="#c9a84c" opacity=".8" font-family="monospace">INVOICE #2024</text><line x1="138" y1="60" x2="262" y2="60" stroke="#c9a84c" stroke-width=".5" opacity=".3"/><rect x="138" y="65" width="82" height="6" rx="2" fill="#c9a84c" opacity=".12"/><rect x="230" y="65" width="24" height="6" rx="2" fill="#c9a84c" opacity=".2"/><rect x="138" y="77" width="70" height="6" rx="2" fill="#c9a84c" opacity=".1"/><rect x="230" y="77" width="24" height="6" rx="2" fill="#c9a84c" opacity=".18"/><rect x="138" y="89" width="78" height="6" rx="2" fill="#c9a84c" opacity=".1"/><rect x="230" y="89" width="24" height="6" rx="2" fill="#c9a84c" opacity=".18"/><line x1="138" y1="102" x2="262" y2="102" stroke="#c9a84c" stroke-width=".5" opacity=".3"/><text x="200" y="117" text-anchor="middle" font-size="8" fill="#c9a84c" opacity=".6" font-family="monospace">TOTAL</text><rect x="220" y="108" width="34" height="10" rx="2" fill="#c9a84c" opacity=".2"/><rect x="245" y="133" width="22" height="10" rx="2" fill="none" stroke="#c9a84c" stroke-width=".8" opacity=".5"/><text x="256" y="141" text-anchor="middle" font-size="6" fill="#c9a84c" opacity=".6" font-family="monospace">PDF</text><rect x="38" y="78" width="48" height="22" rx="4" fill="none" stroke="#c9a84c" stroke-width=".8" opacity=".4"/><text x="62" y="92" text-anchor="middle" font-size="8" fill="#c9a84c" opacity=".55" font-family="monospace">Flask 🐍</text><line x1="86" y1="89" x2="128" y2="89" stroke="#c9a84c" stroke-width=".6" opacity=".25" stroke-dasharray="3,3"/><text x="200" y="170" text-anchor="middle" font-size="9" fill="#7a6e5a" font-family="monospace" letter-spacing="2">INVOICE MANAGEMENT</text></svg>`,
+
+calculator:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="calcg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#0d0d0d"/><stop offset="100%" stop-color="#0a0a0a"/></radialGradient></defs><rect width="400" height="200" fill="url(#calcg)"/><rect x="153" y="13" width="94" height="164" rx="14" fill="#111" stroke="#c9a84c" stroke-width="1.5" opacity=".7"/><rect x="182" y="167" width="36" height="4" rx="2" fill="#c9a84c" opacity=".3"/><rect x="161" y="26" width="78" height="30" rx="4" fill="#000" stroke="#c9a84c" stroke-width=".7" opacity=".5"/><text x="232" y="46" text-anchor="end" font-size="15" fill="#c9a84c" opacity=".85" font-family="monospace">9,802</text><rect x="161" y="63" width="17" height="14" rx="3" fill="#c9a84c" opacity=".15"/><text x="169" y="74" text-anchor="middle" font-size="7" fill="#c9a84c" opacity=".7" font-family="monospace">AC</text><rect x="181" y="63" width="17" height="14" rx="3" fill="#c9a84c" opacity=".12"/><text x="189" y="74" text-anchor="middle" font-size="7" fill="#c9a84c" opacity=".6" font-family="monospace">+/-</text><rect x="201" y="63" width="17" height="14" rx="3" fill="#c9a84c" opacity=".12"/><text x="209" y="74" text-anchor="middle" font-size="7" fill="#c9a84c" opacity=".6" font-family="monospace">%</text><rect x="221" y="63" width="17" height="14" rx="3" fill="#c9a84c" opacity=".45"/><text x="229" y="74" text-anchor="middle" font-size="10" fill="#0a0a0a" opacity=".9" font-family="monospace">÷</text><rect x="161" y="80" width="17" height="14" rx="3" fill="#222" stroke="#c9a84c" stroke-width=".5" opacity=".5"/><text x="169" y="91" text-anchor="middle" font-size="8" fill="#c9a84c" opacity=".7" font-family="monospace">7</text><rect x="181" y="80" width="17" height="14" rx="3" fill="#222" stroke="#c9a84c" stroke-width=".5" opacity=".5"/><text x="189" y="91" text-anchor="middle" font-size="8" fill="#c9a84c" opacity=".7" font-family="monospace">8</text><rect x="201" y="80" width="17" height="14" rx="3" fill="#222" stroke="#c9a84c" stroke-width=".5" opacity=".5"/><text x="209" y="91" text-anchor="middle" font-size="8" fill="#c9a84c" opacity=".7" font-family="monospace">9</text><rect x="221" y="80" width="17" height="14" rx="3" fill="#c9a84c" opacity=".38"/><text x="229" y="91" text-anchor="middle" font-size="10" fill="#0a0a0a" opacity=".9" font-family="monospace">×</text><rect x="161" y="97" width="17" height="14" rx="3" fill="#222" stroke="#c9a84c" stroke-width=".5" opacity=".5"/><text x="169" y="108" text-anchor="middle" font-size="8" fill="#c9a84c" opacity=".7" font-family="monospace">4</text><rect x="181" y="97" width="17" height="14" rx="3" fill="#222" stroke="#c9a84c" stroke-width=".5" opacity=".5"/><text x="189" y="108" text-anchor="middle" font-size="8" fill="#c9a84c" opacity=".7" font-family="monospace">5</text><rect x="201" y="97" width="17" height="14" rx="3" fill="#222" stroke="#c9a84c" stroke-width=".5" opacity=".5"/><text x="209" y="108" text-anchor="middle" font-size="8" fill="#c9a84c" opacity=".7" font-family="monospace">6</text><rect x="221" y="97" width="17" height="14" rx="3" fill="#c9a84c" opacity=".38"/><text x="229" y="108" text-anchor="middle" font-size="10" fill="#0a0a0a" opacity=".9" font-family="monospace">−</text><rect x="161" y="114" width="17" height="14" rx="3" fill="#222" stroke="#c9a84c" stroke-width=".5" opacity=".5"/><text x="169" y="125" text-anchor="middle" font-size="8" fill="#c9a84c" opacity=".7" font-family="monospace">1</text><rect x="181" y="114" width="17" height="14" rx="3" fill="#222" stroke="#c9a84c" stroke-width=".5" opacity=".5"/><text x="189" y="125" text-anchor="middle" font-size="8" fill="#c9a84c" opacity=".7" font-family="monospace">2</text><rect x="201" y="114" width="17" height="14" rx="3" fill="#222" stroke="#c9a84c" stroke-width=".5" opacity=".5"/><text x="209" y="125" text-anchor="middle" font-size="8" fill="#c9a84c" opacity=".7" font-family="monospace">3</text><rect x="221" y="114" width="17" height="29" rx="3" fill="#c9a84c" opacity=".62"/><text x="229" y="132" text-anchor="middle" font-size="13" fill="#0a0a0a" font-family="monospace">=</text><rect x="161" y="131" width="37" height="14" rx="3" fill="#222" stroke="#c9a84c" stroke-width=".5" opacity=".5"/><text x="179" y="142" text-anchor="middle" font-size="8" fill="#c9a84c" opacity=".7" font-family="monospace">0</text><rect x="201" y="131" width="17" height="14" rx="3" fill="#222" stroke="#c9a84c" stroke-width=".5" opacity=".5"/><text x="209" y="142" text-anchor="middle" font-size="8" fill="#c9a84c" opacity=".7" font-family="monospace">.</text><text x="200" y="185" text-anchor="middle" font-size="9" fill="#7a6e5a" font-family="monospace" letter-spacing="2">CALCULATOR · ANDROID</text></svg>`
+};
+
+const projects=[
+  {id:1,title:"Eco-Metropolis",subtitle:"Sustainable City Simulation",badge:"🏆 NASA Global Winner",sk:"eco",tags:["NASA Data","Simulation","Sustainability","GIS"],summary:"A simulation-based sustainability education platform using real NASA Earth datasets to train users in urban planning, climate resilience, and disaster management systems.",description:"Eco-Metropolis is an interactive sustainability simulation game built for NASA Space Apps Challenge 2024. It uses real NASA Earth datasets, environmental simulation logic, and role-based decision systems to teach users how cities can be designed sustainably under real-world climate constraints.",objectives:["Teach sustainability using simulation (not theory)","Expose users to real climate data decision-making","Simulate urban planning under environmental constraints","Train systems thinking through gameplay"],features:["Level 1 → Introductory sustainability awareness","Level 2 → Climate + infrastructure planning","Level 3 → Advanced data-driven ecological systems","Urban Planner role → city design optimization","Pisciculture Specialist → aquatic sustainability systems","Disaster Manager → emergency + flood control planning","Energy Consultant → energy efficiency optimization","Quest logic: flood risk analysis, infrastructure stress modeling, resource optimization"],dataSources:["NASA Earth Observation datasets","UN-Habitat spatial data tools","EO4SDG sustainability datasets","ArcGIS land use models","Satellite imagery systems"],stack:["NASA Earth APIs","GIS Datasets","Satellite Imagery","Figma UI/UX","Web-based System"],videos:["https://www.youtube.com/embed/ZImWA8Kp20Y","https://www.youtube.com/embed/FEjPrRmvWz8"],links:[{label:"🎥 NASA Winner Announcement",url:"https://youtu.be/ZImWA8Kp20Y"},{label:"📽 Project Demo Video",url:"https://youtu.be/FEjPrRmvWz8"},{label:"🎮 Figma Prototype",url:"https://www.figma.com/design/vXe3xsi1o2AGTISsvGeKsv/NASA-HACKATHON?node-id=0-1&t=8Qqzf832YbK5EAaL-1"},{label:"🌍 NASA Official Team Page",url:"https://www.spaceappschallenge.org/nasa-space-apps-2024/find-a-team/innovisionaries"}],images:[]},
+  {id:2,title:"SHOORA",subtitle:"AI-Powered Digital Legal Library",badge:"🏆 UAE Hackathon Winner",sk:"shoora",tags:["Python","FastAPI","MongoDB","spaCy","RAG","NLP"],summary:"An AI-powered legal intelligence platform combining NLP search, RAG-based document retrieval, and courtroom simulation training for UAE judicial systems.",description:"Shoora is an AI-powered legal intelligence platform designed to unify fragmented legal systems into a centralized intelligent search + training ecosystem. Combines NLP + RAG legal search, court simulation training, multilingual access (English + Arabic), and government-grade legal data integration.",features:["NLP-based query understanding with RAG retrieval","Legal document ranking & case law retrieval","AI Court Simulation Engine with decision tree logic","Conversational legal assistant (spaCy NER + hybrid reasoning)","Multilingual support — English + Arabic","Sign language mode (prototype)","Competitive with Westlaw & LexisNexis + unique court simulation"],stack:["Python","FastAPI","MongoDB","spaCy","RAG","OCR","BeautifulSoup","React","TypeScript","Figma"],dataSources:["UAE Ministry of Justice Open Data","UAE Legislation Portal","Bayanat UAE Open Data","CourtListener API"],links:[{label:"🇦🇪 UAE MOJ Data",url:"https://www.moj.gov.ae/en/open-data.aspx"},{label:"📜 UAE Legislation Portal",url:"https://uaelegislation.gov.ae/en"},{label:"🌐 CourtListener API",url:"https://www.courtlistener.com/api/"}],images:[{src:"https://github.com/user-attachments/assets/3bbb098d-4a69-4f37-91af-27a818ff14c3",caption:"Shoora Platform Banner",wide:true},{src:"https://github.com/user-attachments/assets/e55bb133-785d-4b79-90fd-1404df6244a6",caption:"Smart Legal Search"},{src:"https://github.com/user-attachments/assets/d80c4b28-c6d4-41af-97dc-fb745bc9590c",caption:"AI Court Simulation"}]},
+  {id:3,title:"MURAFIQ",subtitle:"Intelligent Sustainable Companion for Pilgrims",badge:"🌍 SSP International Qualifier",sk:"murafiq",tags:["AI","IoT","Drone","Computer Vision","Cloud"],summary:"An AI + IoT smart ecosystem for pilgrimage safety — crowd monitoring drones, wearable IoT bracelets, and real-time transport intelligence for millions of Hajj pilgrims.",description:"Murafiq is a multi-layer AI + IoT smart ecosystem to improve safety, logistics, and experience during Hajj and Umrah pilgrimages. Integrates AI-driven crowd intelligence, IoT wearable safety systems, smart transportation coordination, and emergency response automation.",features:["AI Drone System: crowd density detection, heat zones, mist cooling","IoT Smart Bracelet: GPS, Emergency SOS, health monitoring","Smart Camp Monitoring (Mina): occupancy detection, overcrowding alerts","Transport Intelligence: live bus tracking, route optimization AI","Pilgrim Dashboard: GPS navigation, tent assignment, SOS","Group Leader Dashboard: live tracking, deviation alerts","Volunteer Dashboard: crowd heatmaps, SOS routing, lost pilgrim tracking"],stack:["Computer Vision","Crowd AI","IoT Sensors","GPS Modules","Web Dashboards","Multilingual UI","Cloud Infrastructure"],images:[{src:"https://github.com/user-attachments/assets/cc922d0b-6405-476f-9f17-ecd88c1a0c33",caption:"System Overview",wide:true},{src:"https://github.com/user-attachments/assets/4fad343e-f68c-4675-9744-86a948841b57",caption:"AI Drone System"},{src:"https://github.com/user-attachments/assets/27aaf747-79e4-4878-b403-5434567f07bb",caption:"IoT Smart Bracelet"},{src:"https://github.com/user-attachments/assets/cab7c371-163a-4ed1-9538-93664ced2200",caption:"Smart Camp Monitoring"},{src:"https://github.com/user-attachments/assets/025865b8-2b7e-48f6-aebd-fb0651fb322f",caption:"Transport System"},{src:"https://github.com/user-attachments/assets/173a8333-3000-4588-ab79-72c43f688ae9",caption:"Pilgrim Dashboard"},{src:"https://github.com/user-attachments/assets/ca6ea6c8-d742-432b-a758-e10c8aae4bac",caption:"Group Leader Dashboard"},{src:"https://github.com/user-attachments/assets/16a3659c-5e0a-4dd4-8ff1-e7bafa8ee32d",caption:"Volunteer Dashboard"}],links:[]},
+  {id:4,title:"Global Enterprise Network Architecture",subtitle:"ACME Corporation — Multi-Region Enterprise System",badge:"🏢 Enterprise Design",sk:"network",tags:["Cisco","AWS","VLAN","RIP v2","Python","Security"],summary:"A secure, scalable, multi-region enterprise network for ACME Corporation spanning UK, US, and India — VLAN segmentation, hybrid topology, dynamic routing, full AWS cloud integration.",description:"A FAANG-level enterprise network simulation spanning three global offices (UK HQ 300 staff, US 200, India 100). Implements hybrid Star + Mesh topology, VLAN-based department segmentation, RIP v2 dynamic routing, and AWS cloud integration.",features:["Hybrid Star + Mesh topology across global branches","VLAN 10 (IT), VLAN 20 (HR), VLAN 30 (Finance) segmentation","RIP v2 dynamic routing protocol","DHCP-based automatic IP allocation","MAC address security enforcement","TLS/SSL encrypted inter-office communication","RBAC, AWS VPC/S3/RDS/CloudFront integration"],stack:["Cisco Networking","AWS VPC/S3/RDS/CloudFront","VLAN","RIP v2","Python (Netmiko)","TLS/SSL","RBAC"],images:[{src:"https://github.com/user-attachments/assets/aecc1cd6-9a56-4ffa-bfd4-1fb825f02940",caption:"Global Topology",wide:true},{src:"https://github.com/user-attachments/assets/7f9638ff-ea06-4b7d-945d-9dfe46bb7356",caption:"Routing & Connectivity"},{src:"https://github.com/user-attachments/assets/065231bf-1a86-4806-8aa2-5760f4c8c804",caption:"Hardware Infrastructure"},{src:"https://github.com/user-attachments/assets/827e8b32-872e-4fb9-821c-bbe8eea64d4c",caption:"Testing & Validation"},{src:"https://github.com/user-attachments/assets/ca9dc432-4e33-4a93-b671-51ddf3145a30",caption:"Full Architecture",wide:true}],links:[]},
+  {id:5,title:"UniConnect-AI",subtitle:"Enterprise-Grade AI University Management Platform",badge:"🎓 Enterprise AI Platform",sk:"uniconnect",tags:["FastAPI","React","Oracle Cloud","InsightFace","NLP","GA"],summary:"A full-stack AI university management system piloted at University of West London (RAK campus) — combining CV, NLP, Genetic Algorithm scheduling, and Oracle Cloud.",description:"UniConnect-AI is a full-stack, AI-powered university management system developed as an in-house enterprise system and piloted at the University of West London (RAK campus). Integrates AI (CV, NLP, Recommendation Systems), Genetic Algorithms for timetable optimization, face recognition attendance, and Oracle Cloud-based scalable architecture.",features:["AI Attendance: InsightFace + OpenCV, ~94% accuracy, ~0.42s latency","Genetic Algorithm Timetable: 98% conflict-free schedules, 89% efficiency gain","AI Resume Analyzer: spaCy + Gemini API, ATS scoring, PDF export","Course Recommendation: TF-IDF + cosine similarity, 87% accuracy","40–60% reduction in administrative workload","RBAC + JWT authentication"],stack:["FastAPI","React","TypeScript","Oracle Cloud","InsightFace","OpenCV","MediaPipe","spaCy","Gemini API","Genetic Algorithms","ApexCharts","Laravel"],images:[],links:[]},
+  {id:6,title:"AI Face Recognition & Behavioral Monitoring",subtitle:"Production-Grade Biometric Attendance Platform",badge:"👁 Production AI System",sk:"face",tags:["Python","OpenCV","InsightFace","ArcFace","MediaPipe","Oracle DB"],summary:"A production-grade AI biometric attendance system combining ArcFace recognition, behavioral state detection (active/drowsy/sleeping), blink-based anti-spoofing, and Oracle secure storage.",description:"A production-grade AI surveillance and attendance system combining face recognition, behavioral intelligence, and anti-spoofing for institutional environments. Designed for real-world deployment using ArcFace-based embeddings, cosine similarity matching, blink-based liveness detection, and Oracle secure storage.",features:["ArcFace-based face recognition with cosine similarity matching","Blink-based liveness detection (EAR temporal modeling) — anti-spoofing","Behavioral states: Active, Idle, Drowsy, Sleeping, Early Exit, Absent","Automated email alerts + time-based attendance validation","RBAC with full audit logging","No raw image storage — encrypted Oracle database","Consent-based biometric enrollment"],stack:["Python","OpenCV","InsightFace (ArcFace)","MediaPipe","React.js","Oracle APEX","Oracle Cloud DB"],images:[],links:[]},
+  {id:7,title:"Quick Cuisine",subtitle:"Full-Stack Android Food Delivery App",badge:"📱 Production Android App",sk:"quickcuisine",tags:["Java","Android","Firebase","MVVM","AI Chatbot","Lottie"],summary:"A production-ready full-stack Android food delivery app replicating Talabat/Uber Eats — with AI chatbot, Firebase real-time backend, admin panel, and MVVM architecture.",description:"Quick Cuisine is a production-ready full-stack Android food delivery & e-commerce application. Features Android MVVM architecture, Firebase real-time backend, AI chatbot (Brainshop AI), admin panel with full CRUD, and scalable cloud architecture.",features:["Dynamic home & categories with real-time Firestore sync","Advanced search with RecyclerView modular adapters","AI Chatbot assistant (Brainshop AI + NLP)","Smooth Lottie UI animations","Full Admin Panel: CRUD for products, categories, orders","Firebase Storage media management","GitHub Actions CI/CD + Firebase App Distribution ready"],stack:["Java (Android SDK)","MVVM + LiveData","Firebase Firestore","Firebase Auth","Firebase Storage","Brainshop AI","Lottie Animations","RecyclerView"],images:[{src:"https://github.com/user-attachments/assets/7a9247c4-0814-4ba9-bbb3-8cc40a523636",caption:"Home Screen",wide:true},{src:"https://github.com/user-attachments/assets/c0bf6bd5-6486-4044-ac9f-63155304bfbd",caption:"Dynamic Categories"},{src:"https://github.com/user-attachments/assets/06efb1ce-9989-45c1-a588-8889bc3bbad8",caption:"Search System"},{src:"https://github.com/user-attachments/assets/8b999567-5ef1-4e33-8ba3-6c33d3f02b70",caption:"AI Chatbot"},{src:"https://github.com/user-attachments/assets/59c1ba56-496b-4987-9274-0777bcc0441c",caption:"UI Animations"},{src:"https://github.com/user-attachments/assets/6f01c449-4dfe-4932-b64d-97fbf0e89364",caption:"Admin Panel"},{src:"https://github.com/user-attachments/assets/38891454-0e18-4219-af62-58e91136741c",caption:"CRUD Ops"},{src:"https://github.com/user-attachments/assets/86df46b6-493f-41db-b96c-10ad59a6c39b",caption:"Media Mgmt"},{src:"https://github.com/user-attachments/assets/6d756205-dcb2-46c1-bc95-a9548e113b74",caption:"Instant Updates"}],links:[]},
+  {id:8,title:"ChefMate",subtitle:"Generative AI Culinary Companion",badge:"🤖 AWS PartyRock",sk:"chefmate",tags:["AWS PartyRock","Generative AI","NLP","Nutrition AI"],summary:"A generative AI cooking assistant built with PartyRock + AWS — generating personalized 3-course meals based on mood, dietary needs, and ingredients. Featured on AWS Community Blog.",description:"ChefMate is a generative AI cooking assistant built with PartyRock + AWS. Generates personalized 3-course meals based on mood, dietary preferences, and available ingredients — with step-by-step recipes, images, and nutrition insights. Featured on the AWS Community Blog.",features:["AI-generated 3-course meal plans","Step-by-step recipes with generated images","Nutrition & calorie insights per meal","Ingredient-based adaptive cooking suggestions","Interactive AI cooking assistant","Mood + dietary preference input system","Featured on AWS Community Blog"],stack:["AWS PartyRock","Generative AI (Claude)","NLP","Image Generation"],images:[{src:"https://github.com/user-attachments/assets/d01e15d4-5e59-4389-9fad-384631845f2d",caption:"ChefMate Interface",wide:true},{src:"https://github.com/user-attachments/assets/784d1826-a164-446d-a583-5225615c9498",caption:"Meal Generation"},{src:"https://github.com/user-attachments/assets/3cd5c4c5-37ba-4b1e-b9f6-ec47efa1b001",caption:"Recipe Output",wide:true}],links:[{label:"🍽 Try ChefMate Live",url:"https://partyrock.aws/u/lana-k/C9zYF7FpM/ChefMate"},{label:"🎬 Demo Video",url:"https://youtu.be/HCukr7_ErbU"},{label:"📝 AWS Blog",url:"https://community.aws/content/2dBprSx17kdT4dsWnJ29IKicmTd/chefmate"}]},
+  {id:9,title:"Web-Series Rating Prediction",subtitle:"Machine Learning Content Rating System",badge:"📊 ML Project",sk:"ml",tags:["Python","scikit-learn","Linear Regression","EDA","Pandas"],summary:"A machine learning system predicting web series ratings using metadata, viewer engagement, and content tags — RMSE 0.578, R² 0.501 on test data.",description:"An ML project predicting web series ratings using metadata, viewer engagement, and content tag analysis. Linear Regression gives interpretable results with strong generalization. Engagement metrics (votes + watched count) are the strongest predictors.",features:["Data cleaning & preprocessing pipeline","Feature engineering + categorical encoding","EDA: correlation analysis + distribution visualization","Linear Regression with RMSE/MAE/R² evaluation","Test RMSE: 0.578, MAE: 0.471, R²: 0.501","Engagement metrics = strongest predictors","Good generalization: Train vs Test aligned"],stack:["Python","scikit-learn","Pandas","NumPy","Matplotlib","Seaborn","Jupyter Notebook"],images:[{src:"https://github.com/user-attachments/assets/cfc610b3-64ae-4a8d-a691-60f74282ccc4",caption:"Project Overview",wide:true},{src:"https://github.com/user-attachments/assets/7d049fce-376f-4f48-a99d-c896216eb5ee",caption:"Distribution Analysis"},{src:"https://github.com/user-attachments/assets/dc0332cb-1969-4d80-b691-8dfed5258c2b",caption:"Correlation Heatmap"}],links:[{label:"⬡ GitHub Repository",url:"https://github.com/RikzahK/Web-Series-Rating-Prediction-Machine-Learning-Project.git"}]},
+  {id:10,title:"Advertisement Management System",subtitle:"Java Enterprise Workflow Automation",badge:"☕ Java Enterprise",sk:"advert",tags:["Java","OOP","Design Patterns","OCL","Unit Testing","MVC"],summary:"An enterprise-grade Java system automating the full advertisement lifecycle — submission → validation → approval → processing → logging — using OOP, design patterns, and OCL constraints.",description:"Enterprise-grade Java system automating full advertisement lifecycle management using Singleton pattern for centralized logging, MVC-style structure, role-based interfaces, and OCL constraint validation.",features:["Ad submission & tracking system","Editor approval/rejection workflow","Centralized logging (Singleton pattern)","Role-based: Admin, Editor, Marketing, Processing","OCL constraint validation","Full unit testing coverage","Workflow: Advertiser → Marketing → Editor → Admin → Processing → Logging"],stack:["Java","OOP","Singleton Pattern","MVC","OCL Constraints","Unit Testing","Swing UI"],images:[{src:"https://github.com/user-attachments/assets/947f83ec-6372-4dda-b19c-ed8bf59c6088",caption:"Splash Screen"},{src:"https://github.com/user-attachments/assets/f45a9373-c28d-4d92-985b-2e9b4f59e601",caption:"Main Menu"},{src:"https://github.com/user-attachments/assets/82029893-270d-4b94-afe9-87b8bfe462f2",caption:"Marketing Interface"},{src:"https://github.com/user-attachments/assets/5f83e584-5300-4a05-a24a-9cab32e3063f",caption:"Editor Interface"},{src:"https://github.com/user-attachments/assets/18ac8d4f-d694-4315-8bef-513f01604f44",caption:"Processing Center"},{src:"https://github.com/user-attachments/assets/cf114f81-0dbc-4d17-86e2-8ff69cbfe3c7",caption:"Admin Interface"}],links:[]},
+  {id:11,title:"Accounting Invoice Management",subtitle:"Flask-Based Finance Management Web App",badge:"💼 Full Stack Web",sk:"invoice",tags:["Python","Flask","SQLAlchemy","HTML5","Bootstrap","MySQL"],summary:"A full-stack web app for creating, managing, and tracking invoices, customers, and products — with RBAC, revenue analytics dashboard, and PDF export.",description:"The Accounting Invoice Management System is a full-stack web application for creating, managing, and tracking invoices, customers, and products with a clean automated workflow. Built with Python Flask, SQLAlchemy ORM, and Bootstrap-responsive UI.",features:["Invoice creation, editing, and real-time tracking","Product & inventory management","Customer database management","Role-based access control (RBAC)","Revenue & invoice analytics dashboard","PDF export & print support","Responsive UI for all devices","Clean MVC architecture"],stack:["Python","Flask","SQLAlchemy","HTML5","CSS3","Bootstrap","JavaScript","SQLite/MySQL"],images:[{src:"https://github.com/user-attachments/assets/d404b02c-de34-48c2-a069-3e883de2298c",caption:"Invoice Dashboard",wide:true}],links:[{label:"⬡ GitHub Repository",url:"https://github.com/RikzahK/Accounting-Invoice-management--Web-Application-project.git"}]},
+  {id:12,title:"Advanced Calculator",subtitle:"Apple-Themed Android Studio App",badge:"📱 Android App",sk:"calculator",tags:["Java","Android Studio","XML","Apple UI","Material Design"],summary:"A production-quality Android calculator app with an Apple-inspired iOS-aesthetic UI — featuring scientific operations, smooth animations, and premium polished design.",description:"An Apple-themed advanced calculator built in Android Studio with production-quality UI. Features a clean, polished interface inspired by iOS calculator aesthetics, implemented in Java with XML layouts and smooth interactions.",features:["Apple-inspired premium UI/UX design","Scientific calculator operations","Smooth button animations and transitions","Clean XML layout architecture","Production-quality Android design patterns","Material Design principles applied"],stack:["Java","Android Studio","XML Layouts","Material Design"],images:[],links:[]}
 ];
 
-// ── RENDER CARDS ──
-const grid = document.getElementById('projectsGrid');
-projects.forEach(p => {
-  const card = document.createElement('div');
-  card.className = 'project-card';
-  card.onclick = () => openModal(p.id);
-
-  let thumbHTML = '';
-  if (p.thumb) {
-    thumbHTML = `<div class="project-thumb" style="position:relative"><img src="${p.thumb}" alt="${p.title}" loading="lazy"><div class="project-badge">${p.badge}</div></div>`;
-  } else {
-    thumbHTML = `<div class="project-thumb-placeholder" style="position:relative"><span>${p.emoji}</span><div class="project-badge" style="position:absolute;top:0.8rem;left:0.8rem">${p.badge}</div></div>`;
-  }
-
-  card.innerHTML = `
-    ${thumbHTML}
-    <div class="project-body">
-      <h3>${p.title}</h3>
-      <p>${p.summary}</p>
-      <div class="project-tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
-      <div class="project-arrow">View Details →</div>
-    </div>
-  `;
-  grid.appendChild(card);
+const grid=document.getElementById('projectsGrid');
+projects.forEach(p=>{
+  const c=document.createElement('div');c.className='project-card';c.onclick=()=>openModal(p.id);
+  c.innerHTML=`<div class="project-thumb" style="position:relative">${S[p.sk]}<div class="project-badge">${p.badge}</div></div><div class="project-body"><h3>${p.title}</h3><p>${p.summary}</p><div class="project-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div><div class="project-arrow">View Details →</div></div>`;
+  grid.appendChild(c);
 });
 
-// ── MODAL ──
-function openModal(id) {
-  const p = projects.find(x => x.id === id);
-  if (!p) return;
-
-  let html = `
-    <h2>${p.emoji} ${p.title}</h2>
-    <span class="modal-award-badge">${p.badge} · ${p.subtitle}</span>
-    <div class="gold-divider"></div>
-    <p>${p.description}</p>
-  `;
-
-  if (p.objectives) {
-    html += `<h3>🎯 Objectives</h3><ul>${p.objectives.map(f=>`<li>${f}</li>`).join('')}</ul>`;
-  }
-
-  html += `<h3>⚡ Key Features</h3><ul>${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>`;
-
-  if (p.dataSources) {
-    html += `<h3>📊 Data Sources</h3><ul>${p.dataSources.map(d=>`<li>${d}</li>`).join('')}</ul>`;
-  }
-
-  html += `<h3>🛠 Tech Stack</h3><div class="modal-stack">${p.stack.map(s=>`<span class="tag">${s}</span>`).join('')}</div>`;
-
-  if (p.videos && p.videos.length) {
-    html += `<h3>🎥 Videos</h3>`;
-    p.videos.forEach(v => { html += `<iframe src="${v}" allowfullscreen></iframe>`; });
-  }
-
-  if (p.images && p.images.length) {
-    html += `<h3>🖼 Gallery</h3><div class="modal-gallery">`;
-    p.images.forEach(img => {
-      html += `<img src="${img.src}" alt="${img.caption}" title="${img.caption}" loading="lazy"${img.wide?' class="wide"':''}>`;
-    });
-    html += `</div>`;
-  }
-
-  if (p.links && p.links.length) {
-    html += `<h3>🔗 Links</h3><div class="modal-links">`;
-    p.links.forEach(l => { html += `<a href="${l.url}" target="_blank" class="modal-link">${l.label}</a>`; });
-    html += `</div>`;
-  }
-
-  document.getElementById('modalBody').innerHTML = html;
+function openModal(id){
+  const p=projects.find(x=>x.id===id);if(!p)return;
+  let h=`<h2>${p.title}</h2><span class="modal-award-badge">${p.badge} · ${p.subtitle}</span><div class="gold-divider"></div><p>${p.description}</p>`;
+  if(p.objectives)h+=`<h3>🎯 Objectives</h3><ul>${p.objectives.map(f=>`<li>${f}</li>`).join('')}</ul>`;
+  h+=`<h3>⚡ Key Features</h3><ul>${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>`;
+  if(p.dataSources)h+=`<h3>📊 Data Sources</h3><ul>${p.dataSources.map(d=>`<li>${d}</li>`).join('')}</ul>`;
+  h+=`<h3>🛠 Tech Stack</h3><div class="modal-stack">${p.stack.map(s=>`<span class="tag">${s}</span>`).join('')}</div>`;
+  if(p.videos&&p.videos.length){h+=`<h3>🎥 Videos</h3>`;p.videos.forEach(v=>{h+=`<iframe src="${v}" allowfullscreen></iframe>`;});}
+  if(p.images&&p.images.length){h+=`<h3>🖼 Gallery</h3><div class="modal-gallery">`;p.images.forEach(i=>{h+=`<img src="${i.src}" alt="${i.caption}" title="${i.caption}" loading="lazy"${i.wide?' class="wide"':''}>`;});h+=`</div>`;}
+  if(p.links&&p.links.length){h+=`<h3>🔗 Links</h3><div class="modal-links">`;p.links.forEach(l=>{h+=`<a href="${l.url}" target="_blank" class="modal-link">${l.label}</a>`;});h+=`</div>`;}
+  document.getElementById('modalBody').innerHTML=h;
   document.getElementById('modalOverlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
+  document.body.style.overflow='hidden';
 }
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+function closeModalOutside(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 
-function closeModal() {
-  document.getElementById('modalOverlay').classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-function closeModalOutside(e) {
-  if (e.target === document.getElementById('modalOverlay')) closeModal();
-}
-
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-// ── SCROLL REVEAL ──
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.style.opacity = '1';
-      e.target.style.transform = 'translateY(0)';
-    }
-  });
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.award-card, .project-card, .skill-group, .edu-card, .cert-card, .community-card').forEach(el => {
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(20px)';
-  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease, border-color 0.2s, box-shadow 0.2s';
-  observer.observe(el);
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}});},{threshold:.1});
+document.querySelectorAll('.award-card,.project-card,.skill-group,.edu-card,.cert-card,.community-card,.vd-card').forEach(el=>{
+  el.style.opacity='0';el.style.transform='translateY(18px)';
+  el.style.transition='opacity .5s ease,transform .5s ease,border-color .2s,box-shadow .2s';
+  obs.observe(el);
 });
 </script>
 </body>
